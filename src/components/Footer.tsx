@@ -33,7 +33,7 @@ export default function Footer() {
             <h4 className="text-sm font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>Contacto</h4>
             <div className="flex flex-col gap-3">
               <a href="mailto:clovermarketingdesign@gmail.com" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Email</a>
-              <a href="https://wa.me/549XXXXXXXXXX" target="_blank" rel="noopener noreferrer" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>WhatsApp</a>
+              <a href="https://wa.me/542364640332" target="_blank" rel="noopener noreferrer" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>WhatsApp</a>
               <a href="https://www.upwork.com/freelancers/~0136b685f6d2bb3da2" target="_blank" rel="noopener noreferrer" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Upwork</a>
             </div>
           </div>

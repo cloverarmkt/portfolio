@@ -171,7 +171,7 @@ export default function Contacto() {
               <h3 className="font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>Contacto directo</h3>
               <div className="space-y-4">
                 <a
-                  href="https://wa.me/549XXXXXXXXXX"
+                  href="https://wa.me/542364640332"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-sm transition-colors card-hover p-3 rounded-lg"
