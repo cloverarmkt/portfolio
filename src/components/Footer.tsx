@@ -22,8 +22,9 @@ export default function Footer() {
             <h4 className="text-sm font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>Navegacion</h4>
             <div className="flex flex-col gap-3">
               <Link href="/sobre-mi" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Nosotros</Link>
-              <Link href="/proyectos" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Proyectos</Link>
               <Link href="/servicios" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Servicios</Link>
+              <Link href="/planes" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Planes</Link>
+              <Link href="/portfolio" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Portfolio</Link>
               <Link href="/contacto" className="text-sm transition-colors hover:text-white" style={{ color: 'var(--text-secondary)' }}>Contacto</Link>
             </div>
           </div>

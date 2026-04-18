@@ -8,8 +8,9 @@ import { CloverLogo } from './Icons'
 const links = [
   { href: '/', label: 'Inicio' },
   { href: '/sobre-mi', label: 'Nosotros' },
-  { href: '/proyectos', label: 'Proyectos' },
   { href: '/servicios', label: 'Servicios' },
+  { href: '/planes', label: 'Planes' },
+  { href: '/portfolio', label: 'Portfolio' },
   { href: '/contacto', label: 'Contacto' },
 ]
 
