@@ -210,18 +210,27 @@ export default function Servicios() {
           style={{ background: 'var(--surface)' }}
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-            No encontras lo que buscas?
+            ¿Preferís un plan con todo incluido?
           </h2>
           <p className="text-lg mb-8 max-w-lg mx-auto" style={{ color: 'var(--text-secondary)' }}>
-            Contanos tu proyecto y armamos una propuesta a medida. Sin moldes, sin compromiso.
+            Armamos packs mensuales que combinan varios de estos servicios con precios especiales. O si necesitás algo a medida, hablemos.
           </p>
-          <Link
-            href="/contacto"
-            className="inline-flex items-center px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200 glow-accent"
-            style={{ background: 'var(--accent)', color: '#000' }}
-          >
-            Consulta gratis →
-          </Link>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Link
+              href="/planes"
+              className="inline-flex items-center px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200 glow-accent"
+              style={{ background: 'var(--accent)', color: '#000' }}
+            >
+              Ver planes y precios
+            </Link>
+            <Link
+              href="/contacto"
+              className="inline-flex items-center px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200 border"
+              style={{ color: 'var(--text-primary)', borderColor: 'var(--border)' }}
+            >
+              Consulta gratis →
+            </Link>
+          </div>
         </div>
       </section>
     </div>
