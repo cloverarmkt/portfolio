@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import WhatsAppFloating from '@/components/WhatsAppFloating'
 
 export const metadata: Metadata = {
   title: 'Clover — Marketing Digital & Desarrollo Web',
@@ -21,6 +22,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <WhatsAppFloating />
       </body>
     </html>
   )
