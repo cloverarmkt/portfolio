@@ -108,7 +108,7 @@ export default function Servicios() {
               className={`p-8 rounded-xl border card-hover relative ${service.featured ? 'md:col-span-2' : ''}`}
               style={{
                 background: service.featured ? 'var(--accent-glow)' : 'var(--surface)',
-                borderColor: service.featured ? 'rgba(34, 197, 94, 0.3)' : 'var(--border)',
+                borderColor: service.featured ? 'rgba(92, 173, 68, 0.3)' : 'var(--border)',
               }}
             >
               {service.featured && (
@@ -121,7 +121,7 @@ export default function Servicios() {
               )}
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center mb-5"
-                style={{ background: service.featured ? 'rgba(34, 197, 94, 0.2)' : 'var(--accent-glow)', color: 'var(--accent)' }}
+                style={{ background: service.featured ? 'rgba(92, 173, 68, 0.2)' : 'var(--accent-glow)', color: 'var(--accent)' }}
               >
                 {service.icon}
               </div>
@@ -144,7 +144,7 @@ export default function Servicios() {
 
       {/* IA Section */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="rounded-2xl border overflow-hidden" style={{ borderColor: 'rgba(34, 197, 94, 0.2)' }}>
+        <div className="rounded-2xl border overflow-hidden" style={{ borderColor: 'rgba(92, 173, 68, 0.2)' }}>
           <div className="p-8 md:p-12" style={{ background: 'linear-gradient(135deg, rgba(34,197,94,0.05) 0%, var(--surface) 60%)' }}>
             <div className="flex items-center gap-3 mb-4">
               <span className="text-xs px-3 py-1 rounded-full font-semibold tracking-wider" style={{ background: 'var(--accent)', color: '#000' }}>

@@ -1,40 +1,64 @@
 import Link from 'next/link'
 
+const porQue = [
+  {
+    title: 'Un mismo criterio, de principio a fin',
+    desc: 'Estrategia, diseño y desarrollo no pasan por áreas distintas. Todo el proyecto sigue una misma lógica, sin reprocesos ni traducciones entre equipos.',
+  },
+  {
+    title: 'Resultados que se miden',
+    desc: 'No vendo "presencia digital". Cada proyecto se piensa para generar consultas, reservas o ventas — y eso se puede medir.',
+  },
+  {
+    title: 'Especializado en negocios que viven de que los encuentren',
+    desc: 'Hotelería, turismo, gastronomía, servicios locales. Cuando un cliente no te encuentra a tiempo, es una venta que no vuelve.',
+  },
+]
+
+const proceso = [
+  {
+    n: '01',
+    title: 'Diagnóstico',
+    desc: 'Reviso tu presencia actual: qué tenés, qué falta y qué te está costando clientes hoy.',
+  },
+  {
+    n: '02',
+    title: 'Estrategia y diseño',
+    desc: 'Definimos juntos qué necesita tu negocio — web, marca, reservas, contenido — y cómo se va a ver.',
+  },
+  {
+    n: '03',
+    title: 'Desarrollo',
+    desc: 'Construyo la solución. Sin plantillas genéricas, sin relleno.',
+  },
+  {
+    n: '04',
+    title: 'Lanzamiento y seguimiento',
+    desc: 'Salimos a producción y miramos los números. Si algo no funciona, se ajusta.',
+  },
+]
+
 const timeline = [
   {
     year: 'Antes de 2020',
     title: 'Técnico — empresa familiar',
-    desc: 'Arranqué arreglando computadoras. Después me especialicé en service técnico de balanzas comerciales (INVEL) y terminales de pago (LAPOS) para cadenas de supermercados. Aprendí algo que no se olvida: cuando algo no funciona, alguien tiene un problema real, no una "métrica en rojo".',
+    desc: 'Service técnico de balanzas comerciales (INVEL) y terminales de pago (LAPOS) para cadenas de supermercados. Resolver problemas reales, no abstractos.',
   },
   {
     year: '2020 — 2022',
     title: 'Community Manager & Consultor — freelance',
-    desc: 'Pandemia, todo el mundo se subió a internet de golpe. Armé estrategias de contenido para emprendimientos y negocios turísticos que de un día para el otro necesitaban existir online. Ahí entendí que la mayoría no necesita "más contenido": necesita que alguien le explique qué está pasando y qué hacer.',
+    desc: 'Estrategias de contenido para emprendimientos y negocios turísticos que de un día para el otro necesitaban presencia online.',
   },
   {
     year: '2022 — 2024',
     title: 'I+D — Syngenta',
-    desc: 'Entré al equipo de Investigación y Desarrollo de una multinacional agro. Ensayos a campo, datos, reportes bajo estándares que no perdonan. Acá aprendí a tomar decisiones con números reales, no con sensaciones — y también vi de cerca cómo se arma (y se vende) una estrategia de marketing a gran escala.',
+    desc: 'Equipo de Investigación y Desarrollo de una multinacional agro: ensayos a campo, datos y reportes bajo estándares exigentes. Decisiones basadas en números, no en sensaciones.',
   },
   {
     year: '2023 — hoy',
-    title: 'Co-fundador — CloverAr',
-    desc: 'Con eso en la mochila, armé Clover. Empecé vendiendo en la calle, en un pueblo costero de Costa Rica, a negocios que ni sabían que necesitaban una web. Hoy trabajo remoto, con clientes en Latinoamérica y Europa, viajando con mi pareja.',
+    title: 'Fundador — CloverAr',
+    desc: 'Estrategia, diseño y desarrollo para negocios que necesitan una presencia digital que funcione. Trabajo remoto, con clientes en Latinoamérica y Europa.',
   },
-]
-
-const realidad = [
-  'Posteos por postear, sin objetivo',
-  'Webs lindas que nadie encuentra',
-  'Reportes con gráficos que no dicen nada',
-  'Promesas de "viral" sin sustento',
-]
-
-const loQueHago = [
-  'Diagnóstico honesto, aunque no sea lo que querés escuchar',
-  'Webs y marca pensadas para vender, no para ganar premios',
-  'Resultados que se pueden mostrar con números reales',
-  'Trabajo directo conmigo — no con una cuenta junior',
 ]
 
 const capacidades = [
@@ -65,19 +89,66 @@ export default function SobreMi() {
           <p className="text-sm font-medium tracking-wider uppercase mb-6" style={{ color: 'var(--accent)' }}>Quién soy</p>
 
           <h1 className="text-4xl md:text-6xl font-bold leading-[1.05] mb-8" style={{ color: 'var(--text-primary)' }}>
-            Soy Federico.<br />
-            <span style={{ color: 'var(--accent)' }}>Vengo del taller,<br />no de la oficina.</span>
+            Federico — fundador de <span style={{ color: 'var(--accent)' }}>CloverAr</span>
           </h1>
 
           <p className="text-xl leading-relaxed max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            Antes de diseñar una sola web ya había arreglado computadoras, reparado balanzas de supermercado y trabajado a la par de ingenieros agrónomos. Esa mezcla —técnica, datos y calle— es la que pongo en cada proyecto.
+            Marketing digital, diseño y desarrollo web bajo un mismo techo. Trabajo de punta a punta: estrategia, diseño, código y resultados medibles.
           </p>
+        </div>
+      </section>
+
+      {/* Por qué trabajar conmigo */}
+      <section className="max-w-6xl mx-auto px-6 pb-24">
+        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Por qué trabajar conmigo</p>
+        <h2 className="text-3xl md:text-4xl font-bold mb-12 max-w-3xl" style={{ color: 'var(--text-primary)' }}>
+          Tres cosas que hacen la diferencia.
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {porQue.map((item) => (
+            <div
+              key={item.title}
+              className="p-8 rounded-xl border"
+              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+            >
+              <h3 className="text-lg font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>{item.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Cómo trabajo */}
+      <section className="max-w-6xl mx-auto px-6 pb-24">
+        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Cómo trabajo</p>
+        <h2 className="text-3xl md:text-4xl font-bold mb-12 max-w-3xl" style={{ color: 'var(--text-primary)' }}>
+          Un proceso simple, de punta a punta.
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {proceso.map((step) => (
+            <div
+              key={step.n}
+              className="p-6 rounded-xl border"
+              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+            >
+              <div
+                className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 font-bold text-lg"
+                style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}
+              >
+                {step.n}
+              </div>
+              <h3 className="text-lg font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>{step.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{step.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Timeline */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
-        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Mi camino</p>
+        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Trayectoria</p>
         <h2 className="text-3xl md:text-4xl font-bold mb-12" style={{ color: 'var(--text-primary)' }}>
           Cuatro etapas. Una sola obsesión: entender cómo funcionan las cosas.
         </h2>
@@ -106,59 +177,46 @@ export default function SobreMi() {
         </div>
       </section>
 
-      {/* El momento que me marcó */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div
-          className="rounded-2xl p-10 md:p-14 border"
-          style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-        >
-          <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Una cosa que aprendí</p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-6 leading-tight max-w-3xl" style={{ color: 'var(--text-primary)' }}>
-            En las reuniones de marketing de Syngenta vi algo que no se me fue más de la cabeza.
-          </h2>
-          <div className="max-w-3xl space-y-4">
-            <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Vi de cerca cómo se arma una estrategia a gran escala — y también cuánto de eso son presentaciones lindas y palabras grandes con poco resultado concreto detrás.
-            </p>
-            <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              No me cierra trabajar así. Si te digo que algo va a funcionar, es porque lo vi funcionar. Si no sirve para tu negocio, te lo digo de entrada — aunque eso signifique no venderte algo.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Lo que no hago / Lo que sí */}
+      {/* Para quién es esto */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div
-            className="p-8 rounded-xl border"
-            style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+            className="p-8 rounded-xl border gradient-border"
+            style={{ background: 'var(--surface)' }}
           >
-            <p className="text-sm font-semibold tracking-wider uppercase mb-6" style={{ color: 'var(--text-muted)' }}>No te vendo esto</p>
+            <p className="text-sm font-semibold tracking-wider uppercase mb-6" style={{ color: 'var(--accent)' }}>Trabajo bien con vos si...</p>
             <div className="space-y-3">
-              {realidad.map((item) => (
+              {[
+                'Tenés un negocio real funcionando',
+                'Querés resultados medibles, no solo "que se vea lindo"',
+                'Preferís un proceso directo y ágil',
+              ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ color: '#EF4444', flexShrink: 0 }}>
-                    <path d="M6 18L18 6M6 6l12 12" />
+                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" style={{ color: 'var(--accent)', flexShrink: 0 }}>
+                    <path d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
-                  <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{item}</span>
+                  <span className="text-sm" style={{ color: 'var(--text-primary)' }}>{item}</span>
                 </div>
               ))}
             </div>
           </div>
 
           <div
-            className="p-8 rounded-xl border gradient-border"
-            style={{ background: 'var(--surface)' }}
+            className="p-8 rounded-xl border"
+            style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
           >
-            <p className="text-sm font-semibold tracking-wider uppercase mb-6" style={{ color: 'var(--accent)' }}>Esto sí</p>
+            <p className="text-sm font-semibold tracking-wider uppercase mb-6" style={{ color: 'var(--text-muted)' }}>Probablemente no si...</p>
             <div className="space-y-3">
-              {loQueHago.map((item) => (
+              {[
+                'Buscás el precio más bajo del mercado',
+                'Necesitás un equipo grande trabajando en paralelo',
+                'Esperás resultados "virales" garantizados',
+              ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" style={{ color: 'var(--accent)', flexShrink: 0 }}>
-                    <path d="M4.5 12.75l6 6 9-13.5" />
+                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ color: 'var(--accent-alt)', flexShrink: 0 }}>
+                    <path d="M6 18L18 6M6 6l12 12" />
                   </svg>
-                  <span className="text-sm" style={{ color: 'var(--text-primary)' }}>{item}</span>
+                  <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{item}</span>
                 </div>
               ))}
             </div>
@@ -197,20 +255,6 @@ export default function SobreMi() {
         </div>
       </section>
 
-      {/* Vida nómade */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div
-          className="p-10 md:p-16 rounded-2xl border text-center"
-          style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-        >
-          <p className="text-2xl md:text-3xl font-medium leading-snug max-w-3xl mx-auto mb-6" style={{ color: 'var(--text-primary)' }}>
-            "Trabajo desde donde estoy —<br />
-            <span style={{ color: 'var(--accent)' }}>Argentina, Costa Rica, o donde toque.</span>"
-          </p>
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Remoto de verdad. Si tu negocio crece, no importa el huso horario.</p>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div
@@ -221,7 +265,7 @@ export default function SobreMi() {
             ¿Charlamos sobre tu negocio?
           </h2>
           <p className="text-lg mb-8 max-w-lg mx-auto" style={{ color: 'var(--text-secondary)' }}>
-            Primera charla sin costo. Te digo qué veo, sin vueltas.
+            Te cuento qué veo en tu presencia actual y qué tendría sentido hacer. Sin costo, sin compromiso.
           </p>
           <Link
             href="/contacto"

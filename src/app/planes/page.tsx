@@ -350,7 +350,7 @@ export default function Planes() {
           style={{
             background: 'linear-gradient(180deg, rgba(34,197,94,0.10) 0%, var(--surface) 50%)',
             borderColor: 'var(--accent)',
-            boxShadow: '0 0 60px rgba(34, 197, 94, 0.18)',
+            boxShadow: '0 0 60px rgba(92, 173, 68, 0.18)',
           }}
         >
           {/* Ribbon */}
@@ -651,8 +651,8 @@ export default function Planes() {
           <div
             className="rounded-xl p-4 mb-6 flex items-center gap-3 flex-wrap"
             style={{
-              background: tier === 'C' ? 'rgba(234, 179, 8, 0.08)' : 'var(--accent-glow)',
-              border: `1px solid ${tier === 'C' ? 'rgba(234, 179, 8, 0.3)' : 'rgba(34, 197, 94, 0.3)'}`,
+              background: tier === 'C' ? 'rgba(122, 96, 84, 0.08)' : 'var(--accent-glow)',
+              border: `1px solid ${tier === 'C' ? 'rgba(122, 96, 84, 0.3)' : 'rgba(92, 173, 68, 0.3)'}`,
             }}
           >
             <span
@@ -846,12 +846,12 @@ export default function Planes() {
           className="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center gap-6"
           style={{
             background: 'linear-gradient(135deg, var(--accent-alt-glow) 0%, var(--surface) 70%)',
-            border: '1px solid rgba(59, 130, 246, 0.3)',
+            border: '1px solid rgba(199, 61, 48, 0.3)',
           }}
         >
           <div
             className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0"
-            style={{ background: 'rgba(59, 130, 246, 0.15)', color: 'var(--accent-alt)' }}
+            style={{ background: 'rgba(199, 61, 48, 0.15)', color: 'var(--accent-alt)' }}
           >
             <svg width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />

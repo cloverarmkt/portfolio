@@ -188,7 +188,7 @@ export default function Portfolio() {
             style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
           >
             <div className="max-w-3xl mb-10">
-              <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: '#EF4444' }}>La prueba</p>
+              <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: '#C73D30' }}>La prueba</p>
               <h3 className="text-2xl md:text-4xl font-bold mb-4 leading-tight" style={{ color: 'var(--text-primary)' }}>
                 Y cuando el sistema dejó de funcionar...
               </h3>
@@ -221,8 +221,8 @@ export default function Portfolio() {
                 style={{ background: 'var(--bg, #0A0A0B)', borderColor: 'rgba(239,68,68,0.3)' }}
               >
                 <div className="flex items-center gap-2 mb-5">
-                  <span className="w-2 h-2 rounded-full" style={{ background: '#EF4444' }} />
-                  <p className="text-sm font-semibold" style={{ color: '#EF4444' }}>Sin Clover (Ene–Abr 2026)</p>
+                  <span className="w-2 h-2 rounded-full" style={{ background: '#C73D30' }} />
+                  <p className="text-sm font-semibold" style={{ color: '#C73D30' }}>Sin Clover (Ene–Abr 2026)</p>
                 </div>
                 <div className="space-y-4">
                   {cornershotComparison.sin.map((row) => (
@@ -230,7 +230,7 @@ export default function Portfolio() {
                       <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{row.label}</span>
                       <div className="text-right">
                         <span className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{row.value}</span>
-                        <span className="text-xs ml-2 font-semibold" style={{ color: '#EF4444' }}>{row.drop}</span>
+                        <span className="text-xs ml-2 font-semibold" style={{ color: '#C73D30' }}>{row.drop}</span>
                       </div>
                     </div>
                   ))}

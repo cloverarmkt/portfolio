@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #09090B;
-  --surface: #131316;
-  --surface-hover: #1A1A1F;
-  --border: #27272A;
-  --accent: #22C55E;
-  --accent-hover: #16A34A;
-  --accent-glow: rgba(34, 197, 94, 0.15);
-  --accent-alt: #3B82F6;
-  --accent-alt-hover: #2563EB;
-  --accent-alt-glow: rgba(59, 130, 246, 0.15);
+  --bg: #1C1C1E;
+  --surface: #2E2E30;
+  --surface-hover: #3A3A3D;
+  --border: #434346;
+  --accent: #5CAD44;
+  --accent-hover: #4C9438;
+  --accent-glow: rgba(92, 173, 68, 0.15);
+  --accent-alt: #C73D30;
+  --accent-alt-hover: #A8332A;
+  --accent-alt-glow: rgba(199, 61, 48, 0.15);
+  --warm: #7A6054;
+  --warm-glow: rgba(122, 96, 84, 0.15);
   --text-primary: #FAFAFA;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
+  --text-secondary: #ACA9A4;
+  --text-muted: #807D78;
 }
 
 @theme inline {
@@ -25,6 +27,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-alt: var(--accent-alt);
   --color-accent-alt-hover: var(--accent-alt-hover);
+  --color-warm: var(--warm);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
@@ -59,7 +62,7 @@ body::before {
 
 /* Glow effect for accent elements */
 .glow-accent {
-  box-shadow: 0 0 20px var(--accent-glow), 0 0 60px rgba(34, 197, 94, 0.05);
+  box-shadow: 0 0 20px var(--accent-glow), 0 0 60px rgba(92, 173, 68, 0.05);
 }
 
 /* Animated gradient border */

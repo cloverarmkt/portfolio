@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { HeroIllustration } from '@/components/Icons'
 
 // Pruebas de que detrás hay una persona real con oficio, no una agencia anónima.
@@ -53,19 +52,27 @@ const pillars = [
   },
 ]
 
-// Por qué yo — el diferencial real, sacado de mi historia.
-const whyMe = [
+// Cómo trabajo — proceso de punta a punta, sin pasar por áreas distintas.
+const proceso = [
   {
-    title: 'Vengo de lo técnico',
-    desc: 'Empecé reparando computadoras y balanzas comerciales para supermercados. Entiendo cómo funcionan las cosas por dentro, no solo cómo se ven.',
+    n: '01',
+    title: 'Diagnóstico',
+    desc: 'Reviso tu presencia actual: qué tenés, qué falta y qué te está costando clientes hoy.',
   },
   {
-    title: 'Pasé por el rigor de las grandes',
-    desc: 'Trabajé en I+D de Syngenta, con datos y procesos serios. Eso me quedó: decisiones con fundamento, no a ojo.',
+    n: '02',
+    title: 'Estrategia y diseño',
+    desc: 'Definimos qué necesita tu negocio — web, marca, reservas, contenido — y cómo se va a ver.',
   },
   {
-    title: 'Vendo en el mundo real',
-    desc: 'Salí a vender puerta a puerta en un pueblo costero de Costa Rica. Sé lo que es ganarse a un cliente con la cara, no detrás de una pantalla.',
+    n: '03',
+    title: 'Desarrollo',
+    desc: 'Construyo la solución. Sin plantillas genéricas, sin relleno.',
+  },
+  {
+    n: '04',
+    title: 'Lanzamiento y seguimiento',
+    desc: 'Salimos a producción y miramos los números. Si algo no funciona, se ajusta.',
   },
 ]
 
@@ -82,7 +89,7 @@ export default function Home() {
           <div className="animate-fade-in">
             <div
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm mb-8"
-              style={{ background: 'var(--accent-glow)', color: 'var(--accent)', border: '1px solid rgba(34, 197, 94, 0.2)' }}
+              style={{ background: 'var(--accent-glow)', color: 'var(--accent)', border: '1px solid rgba(92, 173, 68, 0.2)' }}
             >
               <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--accent)' }} />
               Disponible para nuevos proyectos
@@ -95,7 +102,7 @@ export default function Home() {
             </h1>
 
             <p className="text-xl leading-relaxed mb-10 max-w-xl" style={{ color: 'var(--text-secondary)' }}>
-              Soy Fede. Junto diseño, tecnología y ventas de verdad para hacer crecer tu negocio — sea cual sea tu rubro. La web es la herramienta; el resultado son clientes.
+              Estrategia, diseño y desarrollo en un solo lugar — para negocios que necesitan que los encuentren, los elijan y vuelvan.
             </p>
 
             <div className="flex flex-wrap gap-4 mb-14">
@@ -174,7 +181,7 @@ export default function Home() {
                 className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
                 style={{ background: 'rgba(239, 68, 68, 0.1)' }}
               >
-                <svg width="16" height="16" fill="none" stroke="#EF4444" strokeWidth="2.5" viewBox="0 0 24 24">
+                <svg width="16" height="16" fill="none" stroke="#C73D30" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </div>
@@ -191,7 +198,7 @@ export default function Home() {
           style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
         >
           <div className="max-w-3xl mb-12">
-            <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: '#EF4444' }}>Cada día que pasa</p>
+            <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: '#C73D30' }}>Cada día que pasa</p>
             <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
               Sin presencia digital,<br />perdés clientes sin enterarte.
             </h2>
@@ -215,27 +222,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ POR QUÉ YO (marca personal) ============ */}
+      {/* ============ CÓMO TRABAJO ============ */}
       <section className="max-w-6xl mx-auto px-6 py-24">
         <div className="max-w-3xl mb-14">
-          <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: 'var(--accent)' }}>Por qué yo</p>
+          <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: 'var(--accent)' }}>Cómo trabajo</p>
           <h2 className="text-3xl md:text-5xl font-bold mb-5 leading-tight" style={{ color: 'var(--text-primary)' }}>
-            La mayoría te vende diseño <span style={{ color: 'var(--accent)' }}>o</span> marketing.<br />Yo entiendo tu negocio.
+            Un mismo criterio, de principio a fin.
           </h2>
           <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-            Antes de hacer webs, fui técnico, trabajé con datos en una multinacional y salí a vender a la calle. Esa mezcla es lo que hace que mi trabajo traiga clientes y no solo quede lindo.
+            Estrategia, diseño y desarrollo no pasan por áreas distintas. Todo el proyecto sigue una misma lógica, sin reprocesos ni traducciones entre equipos.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {whyMe.map((item) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {proceso.map((step) => (
             <div
-              key={item.title}
-              className="p-8 rounded-xl border"
+              key={step.n}
+              className="p-6 rounded-xl border"
               style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
             >
-              <h3 className="text-lg font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>{item.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{item.desc}</p>
+              <div
+                className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 font-bold text-lg"
+                style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}
+              >
+                {step.n}
+              </div>
+              <h3 className="text-lg font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>{step.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{step.desc}</p>
             </div>
           ))}
         </div>
@@ -246,7 +259,7 @@ export default function Home() {
             className="text-sm transition-colors inline-flex items-center gap-2 hover:gap-3"
             style={{ color: 'var(--accent)' }}
           >
-            Conocé mi historia completa →
+            Conocé más sobre mí →
           </Link>
         </div>
       </section>
@@ -291,44 +304,6 @@ export default function Home() {
             Ver todos los servicios →
           </Link>
         </div>
-      </section>
-
-      {/* ============ TEASER CASO CORNERSHOT ============ */}
-      <section className="max-w-6xl mx-auto px-6 py-24">
-        <Link
-          href="/portfolio"
-          className="block rounded-2xl overflow-hidden border gradient-border group"
-          style={{ background: 'var(--surface)' }}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-            <div className="relative" style={{ background: 'var(--bg, #0A0A0B)', minHeight: '280px' }}>
-              <Image
-                src="/cornershot/stats-1.png"
-                alt="Caso Cornershot: presencia digital construida desde cero en Playa Sámara, Costa Rica"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="p-10 md:p-14 flex flex-col justify-center">
-              <span className="text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full self-start mb-5" style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}>
-                Caso real · con números
-              </span>
-              <h2 className="text-2xl md:text-4xl font-bold mb-4 leading-tight" style={{ color: 'var(--text-primary)' }}>
-                Un bar en Costa Rica que se volvió referente de la zona.
-              </h2>
-              <p className="text-base leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-                Abrieron en plena temporada alta, sin margen para errores. Les armé marca, redes, Google Maps y estrategia desde cero. Los números hablan solos.
-              </p>
-              <span
-                className="inline-flex items-center gap-2 text-sm font-medium transition-all group-hover:gap-3"
-                style={{ color: 'var(--accent)' }}
-              >
-                Ver el caso completo →
-              </span>
-            </div>
-          </div>
-        </Link>
       </section>
 
       {/* ============ CIERRE ============ */}
