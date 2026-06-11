@@ -2,56 +2,75 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { HeroIllustration } from '@/components/Icons'
 
-const stats = [
-  { number: '5+', label: 'Años de experiencia' },
-  { number: '30+', label: 'Proyectos entregados' },
+// Pruebas de que detrás hay una persona real con oficio, no una agencia anónima.
+const credentials = [
+  { number: '5+', label: 'Años vendiendo online' },
+  { number: '20+', label: 'Marcas que pasaron por mis manos' },
+  { number: '2', label: 'Países donde ya trabajé' },
 ]
 
 const pains = [
-  'Publicás en redes pero no genera ventas reales',
-  'Tu web está desactualizada — o simplemente no existe',
+  'Publicás en redes pero no se traduce en ventas',
+  'Tu web está vieja — o directamente no existe',
   'No aparecés en Google cuando un cliente te busca',
   'Pagás publicidad sin saber qué está funcionando',
-  'Tu competencia te está ganando con menos producto',
-  'Sentís que tu marca podría dar mucho más',
+  'Tu competencia vende más con menos producto que vos',
+  'Sentís que tu negocio podría dar mucho más',
 ]
 
 const losses = [
   {
     stat: '93%',
-    text: 'de los consumidores busca online antes de tomar una decisión de compra.',
+    text: 'de la gente busca online antes de decidir una compra.',
   },
   {
-    stat: '0.05s',
-    text: 'es lo que tarda un usuario en formarse una opinión de tu sitio web.',
+    stat: '0,05s',
+    text: 'es lo que tarda alguien en formarse una opinión de tu sitio.',
   },
   {
     stat: '75%',
-    text: 'juzga la credibilidad de un negocio por su presencia digital.',
+    text: 'juzga si un negocio es confiable por su presencia digital.',
   },
 ]
 
+// "Lo que hago" — herramientas, no jerga de agencia.
 const pillars = [
   {
     title: 'Marca',
-    desc: 'Identidad visual que transmite lo que tu negocio realmente es.',
+    desc: 'Una identidad que se ve profesional y dice lo que tu negocio realmente es.',
   },
   {
     title: 'Web',
-    desc: 'Un sitio rápido que convierte visitas en clientes reales.',
+    desc: 'Un sitio rápido, hecho para convertir visitas en clientes — no para decorar.',
   },
   {
     title: 'Marketing',
-    desc: 'Contenido y estrategia que construyen autoridad y ventas.',
+    desc: 'Contenido y campañas con un objetivo claro: que entren más clientes.',
   },
   {
-    title: 'IA',
-    desc: 'Automatización inteligente que trabaja mientras dormís.',
+    title: 'Automatización',
+    desc: 'Herramientas e IA que trabajan por vos mientras hacés lo tuyo.',
   },
 ]
 
-const clients = [
-  'Hoteles', 'Cabañas', 'Restaurantes', 'Tours', 'Comercios locales', 'Emprendimientos',
+// Por qué yo — el diferencial real, sacado de mi historia.
+const whyMe = [
+  {
+    title: 'Vengo de lo técnico',
+    desc: 'Empecé reparando computadoras y balanzas comerciales para supermercados. Entiendo cómo funcionan las cosas por dentro, no solo cómo se ven.',
+  },
+  {
+    title: 'Pasé por el rigor de las grandes',
+    desc: 'Trabajé en I+D de Syngenta, con datos y procesos serios. Eso me quedó: decisiones con fundamento, no a ojo.',
+  },
+  {
+    title: 'Vendo en el mundo real',
+    desc: 'Salí a vender puerta a puerta en un pueblo costero de Costa Rica. Sé lo que es ganarse a un cliente con la cara, no detrás de una pantalla.',
+  },
+]
+
+const sectores = [
+  'Turismo', 'Gastronomía', 'Hotelería', 'Comercios', 'Industria', 'Emprendimientos',
 ]
 
 export default function Home() {
@@ -69,14 +88,14 @@ export default function Home() {
               Disponible para nuevos proyectos
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6" style={{ color: 'var(--text-primary)' }}>
-              Tu negocio<br />
-              <span style={{ color: 'var(--accent)' }}>vende más online</span><br />
-              con el sistema correcto.
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.03] mb-6" style={{ color: 'var(--text-primary)' }}>
+              No te entrego<br />
+              una web linda.<br />
+              <span style={{ color: 'var(--accent)' }}>Te traigo clientes.</span>
             </h1>
 
             <p className="text-xl leading-relaxed mb-10 max-w-xl" style={{ color: 'var(--text-secondary)' }}>
-              Clover combina marca, desarrollo web, marketing digital e IA en un sistema que convierte visitantes en clientes reales — de forma medible y predecible.
+              Soy Fede. Junto diseño, tecnología y ventas de verdad para hacer crecer tu negocio — sea cual sea tu rubro. La web es la herramienta; el resultado son clientes.
             </p>
 
             <div className="flex flex-wrap gap-4 mb-14">
@@ -85,23 +104,23 @@ export default function Home() {
                 className="px-7 py-3.5 rounded-lg font-medium transition-all duration-200 glow-accent"
                 style={{ background: 'var(--accent)', color: '#000' }}
               >
-                Quiero crecer online
+                Quiero más clientes
               </Link>
               <Link
-                href="/planes"
+                href="/portfolio"
                 className="px-7 py-3.5 rounded-lg font-medium transition-colors duration-200 border"
                 style={{ color: 'var(--text-primary)', borderColor: 'var(--border)' }}
               >
-                Ver planes y precios
+                Ver casos reales
               </Link>
             </div>
 
-            {/* Stats */}
-            <div className="flex gap-12">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-3xl font-bold" style={{ color: 'var(--accent)' }}>{stat.number}</p>
-                  <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>{stat.label}</p>
+            {/* Credenciales */}
+            <div className="flex flex-wrap gap-10">
+              {credentials.map((c) => (
+                <div key={c.label}>
+                  <p className="text-3xl font-bold" style={{ color: 'var(--accent)' }}>{c.number}</p>
+                  <p className="text-sm mt-1 max-w-[140px]" style={{ color: 'var(--text-muted)' }}>{c.label}</p>
                 </div>
               ))}
             </div>
@@ -114,18 +133,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ CLIENTS STRIP ============ */}
+      {/* ============ SECTORES STRIP ============ */}
       <section className="border-y" style={{ borderColor: 'var(--border)' }}>
         <div className="max-w-6xl mx-auto px-6 py-6">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm mr-4" style={{ color: 'var(--text-muted)' }}>Trabajamos con:</span>
-            {clients.map((client) => (
+            <span className="text-sm mr-4" style={{ color: 'var(--text-muted)' }}>Trabajo con:</span>
+            {sectores.map((s) => (
               <span
-                key={client}
+                key={s}
                 className="text-sm px-3 py-1 rounded-full border"
                 style={{ color: 'var(--text-secondary)', borderColor: 'var(--border)' }}
               >
-                {client}
+                {s}
               </span>
             ))}
           </div>
@@ -140,7 +159,7 @@ export default function Home() {
             ¿Te suena familiar?
           </h2>
           <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-            Estos son los síntomas de un negocio con potencial pero sin sistema digital. Si uno solo te resuena, probablemente estés perdiendo clientes sin saberlo.
+            Son los síntomas de un buen negocio que todavía no encontró cómo mostrarse. Si uno solo te resuena, probablemente estés perdiendo clientes sin darte cuenta.
           </p>
         </div>
 
@@ -174,10 +193,10 @@ export default function Home() {
           <div className="max-w-3xl mb-12">
             <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: '#EF4444' }}>Cada día que pasa</p>
             <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-              Sin un sistema digital,<br />estás perdiendo oportunidades sin darte cuenta.
+              Sin presencia digital,<br />perdés clientes sin enterarte.
             </h2>
             <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-              Mientras decidís, tu competencia captura a los clientes que deberían ser tuyos. Y no hace falta que sean mejores — solo que estén mejor preparados.
+              Mientras lo pensás, tu competencia se queda con los clientes que deberían ser tuyos. Y no hace falta que sean mejores — solo que estén mejor preparados.
             </p>
           </div>
 
@@ -196,15 +215,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ SOLUCIÓN ============ */}
+      {/* ============ POR QUÉ YO (marca personal) ============ */}
       <section className="max-w-6xl mx-auto px-6 py-24">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: 'var(--accent)' }}>La solución</p>
+        <div className="max-w-3xl mb-14">
+          <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: 'var(--accent)' }}>Por qué yo</p>
           <h2 className="text-3xl md:text-5xl font-bold mb-5 leading-tight" style={{ color: 'var(--text-primary)' }}>
-            Acá entra Clover.
+            La mayoría te vende diseño <span style={{ color: 'var(--accent)' }}>o</span> marketing.<br />Yo entiendo tu negocio.
           </h2>
           <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-            No una agencia más. Un sistema de crecimiento con 4 piezas conectadas que trabajan juntas para hacer crecer tu negocio.
+            Antes de hacer webs, fui técnico, trabajé con datos en una multinacional y salí a vender a la calle. Esa mezcla es lo que hace que mi trabajo traiga clientes y no solo quede lindo.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {whyMe.map((item) => (
+            <div
+              key={item.title}
+              className="p-8 rounded-xl border"
+              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+            >
+              <h3 className="text-lg font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>{item.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8">
+          <Link
+            href="/sobre-mi"
+            className="text-sm transition-colors inline-flex items-center gap-2 hover:gap-3"
+            style={{ color: 'var(--accent)' }}
+          >
+            Conocé mi historia completa →
+          </Link>
+        </div>
+      </section>
+
+      {/* ============ LO QUE HAGO ============ */}
+      <section className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: 'var(--accent)' }}>Lo que hago</p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-5 leading-tight" style={{ color: 'var(--text-primary)' }}>
+            Cuatro herramientas,<br />un solo objetivo: que vendas más.
+          </h2>
+          <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
+            No vendo servicios sueltos. Armo lo que tu negocio necesita para crecer — desde una web hasta una estrategia completa.
           </p>
         </div>
 
@@ -229,11 +284,11 @@ export default function Home() {
 
         <div className="text-center mt-10">
           <Link
-            href="/sobre-mi"
+            href="/servicios"
             className="text-sm transition-colors inline-flex items-center gap-2 hover:gap-3"
             style={{ color: 'var(--accent)' }}
           >
-            Conocer el sistema completo →
+            Ver todos los servicios →
           </Link>
         </div>
       </section>
@@ -253,31 +308,30 @@ export default function Home() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
-                preload
               />
             </div>
             <div className="p-10 md:p-14 flex flex-col justify-center">
               <span className="text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full self-start mb-5" style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}>
-                Caso real
+                Caso real · con números
               </span>
               <h2 className="text-2xl md:text-4xl font-bold mb-4 leading-tight" style={{ color: 'var(--text-primary)' }}>
-                Un bar en Costa Rica que se convirtió en referente de la zona.
+                Un bar en Costa Rica que se volvió referente de la zona.
               </h2>
               <p className="text-base leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-                Abrieron en mitad de temporada alta, sin tiempo para prueba y error. Construimos marca, redes, Google Maps y estrategia desde cero.
+                Abrieron en plena temporada alta, sin margen para errores. Les armé marca, redes, Google Maps y estrategia desde cero. Los números hablan solos.
               </p>
               <span
                 className="inline-flex items-center gap-2 text-sm font-medium transition-all group-hover:gap-3"
                 style={{ color: 'var(--accent)' }}
               >
-                Ver caso completo →
+                Ver el caso completo →
               </span>
             </div>
           </div>
         </Link>
       </section>
 
-      {/* ============ CIERRE EMOCIONAL ============ */}
+      {/* ============ CIERRE ============ */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div
           className="rounded-2xl p-12 md:p-20 text-center gradient-border relative overflow-hidden"
@@ -286,7 +340,7 @@ export default function Home() {
           <p className="text-sm font-medium tracking-wider uppercase mb-6" style={{ color: 'var(--accent)' }}>El momento es ahora</p>
 
           <h2 className="text-4xl md:text-6xl font-bold mb-6 leading-[1.1]" style={{ color: 'var(--text-primary)' }}>
-            Tu próximo cliente<br />está buscando <span style={{ color: 'var(--accent)' }}>ahora mismo.</span>
+            Tu próximo cliente<br />te está buscando <span style={{ color: 'var(--accent)' }}>ahora mismo.</span>
           </h2>
 
           <p className="text-xl mb-10 max-w-xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
@@ -302,7 +356,7 @@ export default function Home() {
           </Link>
 
           <p className="text-sm mt-6" style={{ color: 'var(--text-muted)' }}>
-            Primera consulta sin costo · Sin compromiso
+            Primera charla sin costo · Sin compromiso
           </p>
         </div>
       </section>

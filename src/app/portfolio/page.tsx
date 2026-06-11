@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { ZoomableImage } from '@/components/Lightbox'
 
 const cornershotServices = [
   'Identidad visual',
@@ -126,33 +126,23 @@ export default function Portfolio() {
               {/* Imágenes */}
               <div className="p-6 md:p-8 flex items-center" style={{ background: 'var(--bg, #0A0A0B)' }}>
                 <div className="grid grid-cols-2 gap-3 w-full">
-                  <div className="col-span-2 relative rounded-lg overflow-hidden border" style={{ borderColor: 'var(--border)', aspectRatio: '16/10' }}>
-                    <Image
+                  <div className="col-span-2">
+                    <ZoomableImage
                       src="/cornershot/stats-1.png"
                       alt="Estadísticas de Cornershot gestionado por Clover"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
+                      aspectRatio="16/10"
                     />
                   </div>
-                  <div className="relative rounded-lg overflow-hidden border" style={{ borderColor: 'var(--border)', aspectRatio: '1/1' }}>
-                    <Image
-                      src="/cornershot/post-inauguracion.png"
-                      alt="Post de inauguración de Cornershot"
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="relative rounded-lg overflow-hidden border" style={{ borderColor: 'var(--border)', aspectRatio: '1/1' }}>
-                    <Image
-                      src="/cornershot/post-primera.png"
-                      alt="Post de apertura de Cornershot"
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
+                  <ZoomableImage
+                    src="/cornershot/post-inauguracion.png"
+                    alt="Post de inauguración de Cornershot"
+                    aspectRatio="1/1"
+                  />
+                  <ZoomableImage
+                    src="/cornershot/post-primera.png"
+                    alt="Post de apertura de Cornershot"
+                    aspectRatio="1/1"
+                  />
                 </div>
               </div>
 
@@ -249,7 +239,10 @@ export default function Portfolio() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase mb-4" style={{ color: 'var(--text-muted)' }}>Capturas directas de las estadísticas</p>
+              <div className="flex items-center gap-2 mb-4">
+                <p className="text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>Capturas directas de las estadísticas</p>
+                <span className="text-xs" style={{ color: 'var(--accent)' }}>· tocá para ampliar 🔍</span>
+              </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {[
                   { src: '/cornershot/con-clover-1.png', alt: 'Estadísticas con Clover', label: 'Con Clover' },
@@ -257,22 +250,14 @@ export default function Portfolio() {
                   { src: '/cornershot/sin-clover-1.png', alt: 'Estadísticas sin Clover', label: 'Sin Clover' },
                   { src: '/cornershot/sin-clover-2.png', alt: 'Estadísticas sin Clover — formatos', label: 'Sin Clover' },
                 ].map((img, i) => (
-                  <div
+                  <ZoomableImage
                     key={i}
-                    className="relative rounded-lg overflow-hidden border"
-                    style={{
-                      borderColor: img.label === 'Con Clover' ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)',
-                      aspectRatio: '16/10',
-                    }}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
+                    src={img.src}
+                    alt={img.alt}
+                    label={img.label}
+                    aspectRatio="16/10"
+                    borderColor={img.label === 'Con Clover' ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)'}
+                  />
                 ))}
               </div>
             </div>
