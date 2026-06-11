@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { HeroIllustration } from '@/components/Icons'
+import { HeroMockup } from '@/components/HeroMockup'
+import { LogoMarquee } from '@/components/LogoMarquee'
 
 // Pruebas de que detrás hay una persona real con oficio, no una agencia anónima.
 const credentials = [
   { number: '5+', label: 'Años vendiendo online' },
   { number: '20+', label: 'Marcas que pasaron por mis manos' },
-  { number: '2', label: 'Países donde ya trabajé' },
 ]
 
 const pains = [
@@ -76,10 +76,6 @@ const proceso = [
   },
 ]
 
-const sectores = [
-  'Turismo', 'Gastronomía', 'Hotelería', 'Comercios', 'Industria', 'Emprendimientos',
-]
-
 export default function Home() {
   return (
     <div>
@@ -96,13 +92,13 @@ export default function Home() {
             </div>
 
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.03] mb-6" style={{ color: 'var(--text-primary)' }}>
-              No te entrego<br />
-              una web linda.<br />
-              <span style={{ color: 'var(--accent)' }}>Te traigo clientes.</span>
+              No se trata solo de<br />
+              una página linda.<br />
+              <span style={{ color: 'var(--accent)' }}>Se trata de resultados.</span>
             </h1>
 
             <p className="text-xl leading-relaxed mb-10 max-w-xl" style={{ color: 'var(--text-secondary)' }}>
-              Estrategia, diseño y desarrollo en un solo lugar — para negocios que necesitan que los encuentren, los elijan y vuelvan.
+              Analizamos tu negocio, lo que ya funciona y lo que te falta — y construimos lo que necesitás para llegar a tu objetivo.
             </p>
 
             <div className="flex flex-wrap gap-4 mb-14">
@@ -135,26 +131,18 @@ export default function Home() {
 
           {/* Hero Illustration */}
           <div className="hidden lg:block animate-fade-in-delay-2">
-            <HeroIllustration />
+            <HeroMockup />
           </div>
         </div>
       </section>
 
-      {/* ============ SECTORES STRIP ============ */}
+      {/* ============ MARCAS ============ */}
       <section className="border-y" style={{ borderColor: 'var(--border)' }}>
-        <div className="max-w-6xl mx-auto px-6 py-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm mr-4" style={{ color: 'var(--text-muted)' }}>Trabajo con:</span>
-            {sectores.map((s) => (
-              <span
-                key={s}
-                className="text-sm px-3 py-1 rounded-full border"
-                style={{ color: 'var(--text-secondary)', borderColor: 'var(--border)' }}
-              >
-                {s}
-              </span>
-            ))}
-          </div>
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          <p className="text-center text-sm mb-6" style={{ color: 'var(--text-muted)' }}>
+            Negocios que ya confiaron en el proceso
+          </p>
+          <LogoMarquee />
         </div>
       </section>
 
