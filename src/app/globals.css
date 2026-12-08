@@ -153,3 +153,31 @@ body::before {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* Títulos con Inter Tight: más compacta, más "agencia" */
+h1, h2 {
+  font-family: var(--font-titulos), 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Selects oscuros con flecha propia */
+select.campo {
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ACA9A4' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+input, textarea { color-scheme: dark; }
+
+/* Tablero de proyectos del inicio */
+@keyframes tablero-subir { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes tablero-bajar { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.tablero-subir, .tablero-bajar { animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+.tablero-subir { animation-name: tablero-subir; }
+.tablero-bajar { animation-name: tablero-bajar; }
+@media (prefers-reduced-motion: reduce) {
+  .tablero-subir, .tablero-bajar { animation: none; }
+}

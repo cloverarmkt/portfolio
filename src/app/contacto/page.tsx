@@ -1,247 +1,149 @@
 'use client'
 
 import { useState } from 'react'
+import { wa, WA, FondoHero, INSTAGRAM, IconoInstagram } from '@/components/clover/ui'
+import { useLang } from '@/lib/lang'
+
+const EMAIL = 'clovermarketingdesign@gmail.com'
+
+const T = {
+  es: {
+    et: 'Contacto', h1a: 'Empecemos a trabajar ', h1b: 'en tu proyecto.',
+    bajada: 'Contanos qué necesitás y te respondemos con una propuesta clara. Escribinos por WhatsApp o completá el formulario.',
+    nombre: 'Nombre', nombrePh: 'Tu nombre', negocio: 'Negocio o sitio web', negocioPh: 'Nombre, @ de Instagram o link',
+    servicio: '¿Qué te interesa?', elegir: 'Elegí una opción',
+    servicios: ['Publicidad en Meta', 'Web o tienda online', 'Sistema o app a medida', 'Redes y contenido', 'Marca e identidad', 'Seguridad digital', 'Otro'],
+    mensaje: 'Contanos sobre tu proyecto', mensajePh: '¿Qué necesitás? ¿Qué objetivo tenés?',
+    enviar: 'Enviar por WhatsApp',
+    armar: (n: string, ng: string, s: string, m: string) =>
+      `Hola Clover! Soy ${n}.` + (ng ? `\nNegocio: ${ng}.` : '') + (s ? `\nMe interesa: ${s}.` : '') + (m ? `\n${m}` : ''),
+    directo: 'Contacto directo', waSub: 'Respuesta rápida', waMsg: 'Hola Clover! Quiero hablar sobre mi negocio.',
+    horarioT: 'Zona horaria flexible', horario: 'Trabajamos en remoto y nos adaptamos a tu horario. Respondemos dentro de las 24 horas.',
+    gratisT: 'Primera consulta sin costo', gratis: 'Contanos tu idea y te damos una estimación clara de tiempos y presupuesto.',
+  },
+  en: {
+    et: 'Contact', h1a: 'Let’s get to work ', h1b: 'on your project.',
+    bajada: 'Tell us what you need and we’ll reply with a clear proposal. Message us on WhatsApp or fill out the form.',
+    nombre: 'Name', nombrePh: 'Your name', negocio: 'Business or website', negocioPh: 'Name, Instagram @ or link',
+    servicio: 'What are you interested in?', elegir: 'Choose an option',
+    servicios: ['Meta advertising', 'Website or online store', 'Custom software or app', 'Social media & content', 'Branding & identity', 'Digital security', 'Other'],
+    mensaje: 'Tell us about your project', mensajePh: 'What do you need? What’s your goal?',
+    enviar: 'Send via WhatsApp',
+    armar: (n: string, ng: string, s: string, m: string) =>
+      `Hi Clover! I'm ${n}.` + (ng ? `\nBusiness: ${ng}.` : '') + (s ? `\nInterested in: ${s}.` : '') + (m ? `\n${m}` : ''),
+    directo: 'Direct contact', waSub: 'Fast reply', waMsg: 'Hi Clover! I’d like to talk about my business.',
+    horarioT: 'Flexible time zones', horario: 'We work remotely and adapt to your schedule. We reply within 24 hours.',
+    gratisT: 'Free first consultation', gratis: 'Tell us your idea and we’ll give you a clear estimate of timing and budget.',
+  },
+}
 
 export default function Contacto() {
-  const [form, setForm] = useState({ nombre: '', email: '', servicio: '', mensaje: '' })
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const lang = useLang()
+  const t = T[lang]
+  const [f, setF] = useState({ nombre: '', negocio: '', servicio: '', mensaje: '' })
+  const set = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [e.target.name]: e.target.value })
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
+  function enviar(e: React.FormEvent) {
     e.preventDefault()
-    setStatus('sending')
-    await new Promise((r) => setTimeout(r, 1200))
-    setStatus('sent')
+    ;(window as unknown as { contador?: (t: string, d?: string) => void }).contador?.('whatsapp', `formulario${f.servicio ? ': ' + f.servicio : ''}`)
+    window.open(wa(t.armar(f.nombre, f.negocio, f.servicio, f.mensaje)), '_blank', 'noopener,noreferrer')
   }
+
+  const campo = 'w-full rounded-lg border px-4 py-3 text-[15px] outline-none transition-colors focus:border-[var(--accent)]'
+  const estilo = { background: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--text-primary)' }
+  const label = 'mb-2 block text-sm font-semibold'
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-6 pt-28 pb-16">
-        <div className="max-w-3xl animate-fade-in">
-          <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Contacto</p>
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6" style={{ color: 'var(--text-primary)' }}>
-            Empecemos a trabajar<br />
-            <span style={{ color: 'var(--accent)' }}>en tu proyecto</span>
+    <div className="overflow-x-hidden">
+      <section className="relative overflow-hidden">
+        <FondoHero />
+        <div className="relative mx-auto max-w-6xl px-4 pb-6 pt-14 sm:px-6 lg:pt-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--accent)' }}>{t.et}</p>
+          <h1 className="mt-4 max-w-4xl text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+            {t.h1a}<span style={{ color: 'var(--accent)' }}>{t.h1b}</span>
           </h1>
-          <p className="text-xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Contanos que necesitas. Te respondemos en menos de 24 horas con una propuesta clara.
-          </p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{t.bajada}</p>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-          {/* Formulario */}
-          <div
-            className="lg:col-span-3 p-8 rounded-xl border"
-            style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-          >
-            {status === 'sent' ? (
-              <div className="flex flex-col items-center justify-center h-full py-16 text-center gap-4">
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center mb-2"
-                  style={{ background: 'var(--accent-glow)' }}
-                >
-                  <svg width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ color: 'var(--accent)' }}>
-                    <path d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                </div>
-                <h2 className="text-2xl font-semibold" style={{ color: 'var(--text-primary)' }}>Mensaje enviado</h2>
-                <p style={{ color: 'var(--text-secondary)' }}>Te respondemos a la brevedad.</p>
-                <button
-                  className="text-sm mt-4 px-4 py-2 rounded-lg border transition-colors"
-                  style={{ color: 'var(--accent)', borderColor: 'var(--border)' }}
-                  onClick={() => { setStatus('idle'); setForm({ nombre: '', email: '', servicio: '', mensaje: '' }) }}
-                >
-                  Enviar otro mensaje
-                </button>
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-8 lg:grid-cols-5">
+          <form onSubmit={enviar} className="space-y-6 rounded-2xl border p-6 sm:p-10 lg:col-span-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div>
+                <label htmlFor="nombre" className={label}>{t.nombre}</label>
+                <input id="nombre" name="nombre" required value={f.nombre} onChange={set} placeholder={t.nombrePh} className={campo} style={estilo} />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
-                      Nombre
-                    </label>
-                    <input
-                      type="text"
-                      name="nombre"
-                      value={form.nombre}
-                      onChange={handleChange}
-                      required
-                      placeholder="Tu nombre"
-                      className="w-full px-4 py-3 rounded-lg text-sm outline-none transition-colors focus:border-[var(--accent)]"
-                      style={{
-                        background: 'var(--bg)',
-                        border: '1px solid var(--border)',
-                        color: 'var(--text-primary)',
-                      }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="tu@email.com"
-                      className="w-full px-4 py-3 rounded-lg text-sm outline-none transition-colors focus:border-[var(--accent)]"
-                      style={{
-                        background: 'var(--bg)',
-                        border: '1px solid var(--border)',
-                        color: 'var(--text-primary)',
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
-                    Que servicio te interesa?
-                  </label>
-                  <select
-                    name="servicio"
-                    value={form.servicio}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg text-sm outline-none transition-colors"
-                    style={{
-                      background: 'var(--bg)',
-                      border: '1px solid var(--border)',
-                      color: form.servicio ? 'var(--text-primary)' : 'var(--text-muted)',
-                    }}
-                  >
-                    <option value="">Selecciona una opcion</option>
-                    <option value="web">Sitio Web Profesional</option>
-                    <option value="reservas">Sistema de Reservas</option>
-                    <option value="landing">Landing Page</option>
-                    <option value="redes">Gestion de Redes Sociales</option>
-                    <option value="marca">Identidad de Marca</option>
-                    <option value="pack">Pack Turistico Completo</option>
-                    <option value="otro">Otro</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
-                    Contanos sobre tu proyecto
-                  </label>
-                  <textarea
-                    name="mensaje"
-                    value={form.mensaje}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    placeholder="Que necesitas? Cual es tu negocio? Que objetivos tenes?"
-                    className="w-full px-4 py-3 rounded-lg text-sm outline-none transition-colors resize-none focus:border-[var(--accent)]"
-                    style={{
-                      background: 'var(--bg)',
-                      border: '1px solid var(--border)',
-                      color: 'var(--text-primary)',
-                    }}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="w-full py-3.5 rounded-lg font-medium transition-all duration-200 glow-accent"
-                  style={{ background: 'var(--accent)', color: '#000', opacity: status === 'sending' ? 0.7 : 1 }}
-                >
-                  {status === 'sending' ? 'Enviando...' : 'Enviar mensaje'}
-                </button>
-              </form>
-            )}
-          </div>
-
-          {/* Info lateral */}
-          <div className="lg:col-span-2 space-y-5">
-            <div
-              className="p-6 rounded-xl border"
-              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-            >
-              <h3 className="font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>Contacto directo</h3>
-              <div className="space-y-4">
-                <a
-                  href="https://wa.me/542364640332"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm transition-colors card-hover p-3 rounded-lg"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}>
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-medium" style={{ color: 'var(--text-primary)' }}>WhatsApp</p>
-                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Respuesta rapida</p>
-                  </div>
-                </a>
-
-                <a
-                  href="mailto:clovermarketingdesign@gmail.com"
-                  className="flex items-center gap-3 text-sm transition-colors card-hover p-3 rounded-lg"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}>
-                    <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                      <path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-medium" style={{ color: 'var(--text-primary)' }}>Email</p>
-                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>clovermarketingdesign@gmail.com</p>
-                  </div>
-                </a>
-
-                <a
-                  href="https://www.upwork.com/freelancers/~0136b685f6d2bb3da2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm transition-colors card-hover p-3 rounded-lg"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}>
-                    <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                      <path d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-medium" style={{ color: 'var(--text-primary)' }}>Upwork</p>
-                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Perfil verificado</p>
-                  </div>
-                </a>
+              <div>
+                <label htmlFor="negocio" className={label}>{t.negocio}</label>
+                <input id="negocio" name="negocio" value={f.negocio} onChange={set} placeholder={t.negocioPh} className={campo} style={estilo} />
               </div>
             </div>
-
-            <div
-              className="p-6 rounded-xl border"
-              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-            >
-              <h3 className="font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Zona horaria flexible</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Trabajamos remoto y nos adaptamos a tu horario. Respondemos dentro de las 24 horas.
-              </p>
+            <div>
+              <label htmlFor="servicio" className={label}>{t.servicio}</label>
+              <select id="servicio" name="servicio" value={f.servicio} onChange={set} className={`campo ${campo}`} style={estilo}>
+                <option value="">{t.elegir}</option>
+                {t.servicios.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
             </div>
+            <div>
+              <label htmlFor="mensaje" className={label}>{t.mensaje}</label>
+              <textarea id="mensaje" name="mensaje" required rows={5} value={f.mensaje} onChange={set} placeholder={t.mensajePh} className={`${campo} resize-none`} style={estilo} />
+            </div>
+            <button type="submit" className="w-full rounded-lg px-6 py-3.5 text-[15px] font-semibold glow-accent" style={{ background: 'var(--accent)', color: '#000' }}>
+              {t.enviar}
+            </button>
+          </form>
 
-            <div
-              className="p-6 rounded-xl gradient-border"
-              style={{ background: 'var(--surface)' }}
-            >
-              <h3 className="font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Consulta gratis</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                La primera consulta no tiene costo. Contanos tu idea y te damos una estimacion honesta de tiempos y presupuesto.
+          <div className="lg:col-span-2">
+            <div className="h-full rounded-2xl border p-6 sm:p-8" style={{ borderColor: 'var(--border)', background: 'radial-gradient(ellipse 90% 60% at 100% 0%, rgba(92,173,68,0.16), transparent 70%), var(--surface)' }}>
+              <p className="flex items-center gap-2.5 text-sm font-semibold">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ background: 'var(--accent)' }} />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ background: 'var(--accent)' }} />
+                </span>
+                {t.directo}
               </p>
+              <a href={wa(t.waMsg)} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-[var(--surface-hover)]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: '#25D366', color: '#fff' }}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0012.04 2zm5.8 14.03c-.25.69-1.44 1.32-2 1.4-.51.08-1.15.11-1.86-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.79-.37h.57c.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.41z" /></svg>
+                </span>
+                <span>
+                  <span className="block font-semibold">WhatsApp</span>
+                  <span className="text-sm" style={{ color: 'var(--text-muted)' }}>+{WA.slice(0, 2)} {WA.slice(2)} · {t.waSub}</span>
+                </span>
+              </a>
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="mt-1 flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-[var(--surface-hover)]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: 'linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF)' }}>
+                  <IconoInstagram size={22} />
+                </span>
+                <span>
+                  <span className="block font-semibold">Instagram</span>
+                  <span className="text-sm" style={{ color: 'var(--text-muted)' }}>@cloverardesign</span>
+                </span>
+              </a>
+              <a href={`mailto:${EMAIL}`} className="mt-1 flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-[var(--surface-hover)]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: 'var(--accent)', color: '#000' }}>
+                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold">Email</span>
+                  <span className="block truncate text-sm" style={{ color: 'var(--text-muted)' }}>{EMAIL}</span>
+                </span>
+              </a>
+              <div className="mt-6 space-y-5 border-t pt-6" style={{ borderColor: 'var(--border)' }}>
+                {[
+                  [t.horarioT, t.horario],
+                  [t.gratisT, t.gratis],
+                ].map(([a, b]) => (
+                  <div key={a}>
+                    <h2 className="text-base font-semibold" style={{ letterSpacing: 0, fontFamily: 'inherit' }}>{a}</h2>
+                    <p className="mt-1 text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{b}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

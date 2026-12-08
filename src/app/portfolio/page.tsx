@@ -1,347 +1,156 @@
-import Link from 'next/link'
-import { ZoomableImage } from '@/components/Lightbox'
+'use client'
 
-const cornershotServices = [
-  'Identidad visual',
-  'Redes sociales',
-  'Contenido audiovisual',
-  'Google Maps',
-  'Gestión de eventos',
-  'Linktree + landing',
+import { useState } from 'react'
+import Image from 'next/image'
+import { wa, BotonPrincipal, FondoHero, CierreTarjeta } from '@/components/clover/ui'
+import { useLang } from '@/lib/lang'
+
+type Cat = 'Webs' | 'Publicidad' | 'Contenido' | 'Sistemas' | 'Marca'
+
+type Proyecto = { src: string; w: number; h: number; cat: Cat; rubro: string; titulo: string; texto: string; tags: string[] }
+
+const proyectos: Proyecto[] = [
+  { src: '/servicios/ej-hotel.jpg', w: 1600, h: 1000, cat: 'Webs', rubro: 'Hotelería', titulo: 'Hotel boutique con reservas directas', texto: 'Sitio bilingüe con motor de reservas propio, para vender sin pagar comisiones a las plataformas.', tags: ['Diseño web', 'Reservas', 'Bilingüe'] },
+  { src: '/servicios/ej-ads.jpg', w: 1600, h: 1000, cat: 'Publicidad', rubro: "Turismo y gastronomía", titulo: "Campaña de temporada en Meta Ads", texto: "Historias, feed y reels para tres negocios, con US$ 2,40 por reserva y 312 reservas en el mes.", tags: ["Meta Ads", "Creatividades", "Reels"] },
+  { src: '/servicios/web-guia.jpg', w: 1440, h: 900, cat: 'Webs', rubro: 'Turismo', titulo: 'Guía turística de un destino de playa', texto: 'Más de 100 negocios en inglés y español, con buscador por categoría y contacto directo.', tags: ['Plataforma web', 'SEO', 'Bilingüe'] },
+  { src: '/servicios/sis-molino-panel.jpg', w: 1600, h: 1000, cat: 'Sistemas', rubro: 'Industria', titulo: 'Plataforma para molinos harineros', texto: 'Producción, energía y eficiencia día por día, leídas directo de los equipos de la planta.', tags: ['Software a medida', 'Paneles', 'Alertas'] },
+  { src: '/servicios/ej-tours.jpg', w: 1600, h: 1000, cat: 'Webs', rubro: "Turismo", titulo: "Operadora de buceo y tours", texto: "Web con experiencias, calendario de salidas y pago online en dos minutos desde el celular.", tags: ["Diseño web", "Reservas", "Pagos online"] },
+  { src: '/servicios/ej-feed.jpg', w: 1600, h: 1000, cat: 'Contenido', rubro: 'Gastronomía', titulo: 'Redes para un restaurante', texto: 'Grilla, reels y piezas de campaña con una línea visual que se reconoce al instante.', tags: ['Contenido', 'Reels', 'Dirección de arte'] },
+  { src: '/servicios/ej-marca2.jpg', w: 1600, h: 1000, cat: 'Marca', rubro: "Hospedaje", titulo: "Identidad para un surf house", texto: "Logo, paleta, tipografía, merch y plantillas de redes con una personalidad relajada y reconocible.", tags: ["Branding", "Merch", "Redes"] },
+  { src: '/servicios/ads-campanas2.jpg', w: 820, h: 512, cat: 'Publicidad', rubro: 'Real estate · EE. UU.', titulo: 'Campañas de Meta Ads', texto: '14,51% de CTR y US$ 0,06 por clic: la campaña con mejor rendimiento de toda la cuenta.', tags: ['Meta Ads', 'Segmentación', 'Pruebas A/B'] },
+  { src: '/servicios/ej-panel.jpg', w: 1600, h: 1000, cat: 'Sistemas', rubro: "Turismo", titulo: "Panel de reservas para tours", texto: "Ocupación de cada salida, guías, ingresos y canales de venta, en tiempo real.", tags: ["Software a medida", "Reservas", "Dashboard"] },
+  { src: '/servicios/ej-tienda.jpg', w: 1600, h: 1000, cat: 'Webs', rubro: 'Cosmética', titulo: 'Tienda online de cosmética natural', texto: 'E-commerce con catálogo, reseñas, carrito y envíos, pensado para vender desde el celular.', tags: ['E-commerce', 'Diseño web', 'Pagos online'] },
+  { src: '/servicios/ej-google.jpg', w: 1600, h: 1000, cat: 'Contenido', rubro: "Gastronomía", titulo: "Ficha de Google y reseñas", texto: "4,9 estrellas, +340 reseñas nuevas y cada una respondida. El restaurante que aparece primero en el mapa.", tags: ["Google Business", "Reseñas", "Reputación"] },
+  { src: '/servicios/ej-marca.jpg', w: 1600, h: 1000, cat: 'Marca', rubro: 'Cafetería', titulo: 'Identidad para un café de especialidad', texto: 'Logo, paleta, tipografías y aplicaciones en el local y el packaging.', tags: ['Branding', 'Logo', 'Packaging'] },
+  { src: '/servicios/sis-pesaje-noche.jpg', w: 1600, h: 1000, cat: 'Sistemas', rubro: 'Agro', titulo: 'Balanza de camiones sin operario', texto: 'Peso en vivo, foto del camión y lectura de patente, con el historial de cada pesada.', tags: ['Software a medida', 'Cámaras', 'Automatización'] },
+  { src: '/servicios/ej-alquiler.jpg', w: 1600, h: 1000, cat: 'Webs', rubro: "Alquileres temporarios", titulo: "Alquileres frente al mar", texto: "Buscador por fechas, fichas de cada propiedad y reserva directa sin comisiones de plataformas.", tags: ["Diseño web", "Reservas", "SEO"] },
+  { src: '/servicios/ej-dash.jpg', w: 1600, h: 1000, cat: 'Sistemas', rubro: 'Retail', titulo: 'Panel de ventas para una cadena de locales', texto: 'Facturación, ranking de sucursales, stock crítico y alertas en una sola pantalla.', tags: ['Dashboard', 'Datos', 'Integraciones'] },
+  { src: '/servicios/ej-reporte.jpg', w: 1600, h: 1000, cat: 'Publicidad', rubro: "Gastronomía", titulo: "Informe mensual de resultados", texto: "Cada mes, qué trajo la publicidad: reservas, costo por reserva, retorno y el plan para el mes siguiente.", tags: ["Medición", "Informes", "Estrategia"] },
+  { src: '/servicios/web-surf.jpg', w: 1440, h: 900, cat: 'Webs', rubro: 'Turismo', titulo: 'Escuela de surf', texto: 'Web en tres idiomas con clases, precios y reserva directa por WhatsApp.', tags: ['Diseño web', 'Multilenguaje', 'WhatsApp'] },
+  { src: '/servicios/ej-turnos.jpg', w: 1600, h: 1000, cat: 'Sistemas', rubro: 'Bienestar', titulo: 'App de turnos para un spa', texto: 'Reserva online 24 h, seña para evitar ausencias y recordatorios automáticos por WhatsApp.', tags: ['App', 'Turnos', 'Automatización'] },
+  { src: '/servicios/ads-formatos.jpg', w: 930, h: 581, cat: 'Contenido', rubro: 'Gastronomía', titulo: 'Redes de un bar, desde cero', texto: '80,8 mil visualizaciones en 84 días, 71,5 mil solo en reels. Todo orgánico.', tags: ['Redes', 'Reels', 'Eventos'] },
+  { src: '/servicios/web-catalogo.jpg', w: 1600, h: 1000, cat: 'Webs', rubro: 'Equipamiento comercial', titulo: 'Catálogo con pedido por WhatsApp', texto: 'Productos por rubro, buscador y consulta directa al vendedor con un toque.', tags: ['Catálogo', 'WhatsApp', 'Medición'] },
+  { src: '/servicios/carteles.jpg', w: 1536, h: 960, cat: 'Marca', rubro: 'Salud', titulo: 'Carteles de reseñas con NFC', texto: 'Tres modelos en acrílico: el cliente acerca el celular y deja su reseña en Google.', tags: ['Diseño', 'NFC', 'Reputación'] },
 ]
 
-const cornershotMetrics = [
-  { number: '80.800', label: 'Visualizaciones en 3 meses' },
-  { number: '1.334', label: 'Interacciones generadas' },
-  { number: '+3.800%', label: 'Contenido publicado' },
+
+// Traducción al inglés, en el mismo orden que `proyectos`
+const EN: Array<[string, string, string, string[]]> = [
+  ['Hospitality', 'Boutique hotel with direct bookings', 'Bilingual website with its own booking engine, to sell without paying platform commissions.', ['Web design', 'Bookings', 'Bilingual']],
+  ["Tourism & food", "Seasonal Meta Ads campaign", "Stories, feed and reels for three businesses: US$ 2.40 per booking and 312 bookings in a month.", ["Meta Ads", "Creatives", "Reels"]],
+  ['Tourism', 'Travel guide for a beach destination', '100+ businesses in English and Spanish, with category search and direct contact.', ['Web platform', 'SEO', 'Bilingual']],
+  ['Industry', 'Platform for flour mills', 'Daily production, energy and efficiency, read straight from the plant’s equipment.', ['Custom software', 'Dashboards', 'Alerts']],
+  ["Tourism", "Dive & tour operator", "Website with experiences, departure calendar and two-minute mobile checkout.", ["Web design", "Bookings", "Online payments"]],
+  ['Food & beverage', 'Social media for a restaurant', 'Grid, reels and campaign pieces with a visual style you recognize instantly.', ['Content', 'Reels', 'Art direction']],
+  ["Hospitality", "Identity for a surf house", "Logo, palette, typography, merch and social templates with a laid-back, recognizable personality.", ["Branding", "Merch", "Social"]],
+  ['Real estate · USA', 'Meta Ads campaigns', '14.51% CTR at US$ 0.06 per click: the best-performing campaign in the whole account.', ['Meta Ads', 'Targeting', 'A/B testing']],
+  ["Tourism", "Booking dashboard for tours", "Occupancy per departure, guides, revenue and sales channels in real time.", ["Custom software", "Bookings", "Dashboard"]],
+  ['Beauty', 'Online store for natural cosmetics', 'E-commerce with catalog, reviews, cart and shipping, built to sell on mobile.', ['E-commerce', 'Web design', 'Online payments']],
+  ["Food & beverage", "Google listing & reviews", "4.9 stars, 340+ new reviews, every one answered. The restaurant that shows up first on the map.", ["Google Business", "Reviews", "Reputation"]],
+  ['Coffee shop', 'Identity for a specialty coffee brand', 'Logo, color palette, typography and applications in-store and on packaging.', ['Branding', 'Logo', 'Packaging']],
+  ['Agriculture', 'Unattended truck scale', 'Live weight, truck photo and license plate reading, with the history of every weighing.', ['Custom software', 'Cameras', 'Automation']],
+  ["Vacation rentals", "Beachfront vacation rentals", "Date search, property listings and direct bookings with no platform fees.", ["Web design", "Bookings", "SEO"]],
+  ['Retail', 'Sales dashboard for a store chain', 'Revenue, branch ranking, low stock and alerts on a single screen.', ['Dashboard', 'Data', 'Integrations']],
+  ["Food & beverage", "Monthly results report", "Every month, what advertising brought in: bookings, cost per booking, return and next month’s plan.", ["Analytics", "Reporting", "Strategy"]],
+  ['Tourism', 'Surf school', 'Website in three languages with lessons, prices and direct WhatsApp booking.', ['Web design', 'Multilingual', 'WhatsApp']],
+  ['Wellness', 'Booking app for a spa', '24/7 online booking, deposits to prevent no-shows and automatic WhatsApp reminders.', ['App', 'Bookings', 'Automation']],
+  ['Food & beverage', 'A bar’s social media, from scratch', '80.8K views in 84 days, 71.5K from reels alone. All organic.', ['Social media', 'Reels', 'Events']],
+  ['Commercial equipment', 'Catalog with WhatsApp ordering', 'Products by category, search and one-tap contact with the sales team.', ['Catalog', 'WhatsApp', 'Analytics']],
+  ['Healthcare', 'NFC review stands', 'Three acrylic models: customers tap their phone and leave a Google review.', ['Design', 'NFC', 'Reputation']],
 ]
 
-const cornershotComparison = {
-  con: [
-    { label: 'Visualizaciones', value: '80.800' },
-    { label: 'Interacciones', value: '1.334' },
-    { label: 'Reproducciones de 3s', value: '16.400' },
-    { label: 'Reproducciones de 1min', value: '213' },
-  ],
-  sin: [
-    { label: 'Visualizaciones', value: '4.956', drop: '-97%' },
-    { label: 'Interacciones', value: '51', drop: '-97,2%' },
-    { label: 'Reproducciones de 3s', value: '1.365', drop: '-94,2%' },
-    { label: 'Reproducciones de 1min', value: '4', drop: '-98,2%' },
-  ],
+const CAT_EN: Record<Cat, string> = { Webs: 'Websites', Publicidad: 'Advertising', Contenido: 'Content', Sistemas: 'Software', Marca: 'Branding' }
+
+const T = {
+  es: { todos: 'Todos', h1a: 'Proyectos que ', h1b: 'hablan por nosotros.', bajada: 'Webs, campañas, contenido, marcas y software para negocios de distintos rubros y países.', filtrar: 'Filtrar proyectos', cieTitulo: '¿Tu negocio es el próximo proyecto?', cieTexto: 'Contanos qué necesitás y te decimos cómo lo encararíamos.', cieWa: 'Hola Clover! Vi su portfolio y quiero hablar sobre mi negocio.', cieBoton: 'Hablar por WhatsApp' },
+  en: { todos: 'All', h1a: 'Work that ', h1b: 'speaks for itself.', bajada: 'Websites, campaigns, content, brands and software for businesses across industries and countries.', filtrar: 'Filter projects', cieTitulo: 'Is your business the next project?', cieTexto: 'Tell us what you need and we’ll tell you how we’d approach it.', cieWa: 'Hi Clover! I saw your portfolio and I’d like to talk about my business.', cieBoton: 'Chat on WhatsApp' },
 }
 
-const upcomingCategories = [
-  {
-    title: 'Landing Pages',
-    description: 'Próximamente: páginas de alta conversión para temporadas, lanzamientos y promociones.',
-  },
-  {
-    title: 'Identidad de marca',
-    description: 'Próximamente: logos, sistemas visuales y manuales para negocios turísticos.',
-  },
-  {
-    title: 'Sitios web',
-    description: 'Próximamente: sitios con sistema de reservas, panel CMS y SEO local.',
-  },
-  {
-    title: 'Redes sociales',
-    description: 'Próximamente: estrategia, contenido y gestión activa para hospitalidad.',
-  },
-]
+const filtros: Array<'Todos' | Cat> = ['Todos', 'Webs', 'Publicidad', 'Contenido', 'Sistemas', 'Marca']
 
 export default function Portfolio() {
+  const lang = useLang()
+  const t = T[lang]
+  const en = lang === 'en'
+  const [filtro, setFiltro] = useState<'Todos' | Cat>('Todos')
+  const todos = proyectos.map((p, k) => (en ? { ...p, rubro: EN[k][0], titulo: EN[k][1], texto: EN[k][2], tags: EN[k][3] } : p))
+  const lista = filtro === 'Todos' ? todos : todos.filter((p) => p.cat === filtro)
+  const nombreCat = (c: 'Todos' | Cat) => (c === 'Todos' ? t.todos : en ? CAT_EN[c] : c)
+
   return (
-    <div>
-      {/* HERO */}
-      <section className="max-w-6xl mx-auto px-6 pt-28 pb-12">
-        <div className="max-w-3xl animate-fade-in">
-          <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>
-            Portfolio
-          </p>
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6" style={{ color: 'var(--text-primary)' }}>
-            Trabajos que <span style={{ color: 'var(--accent)' }}>generaron resultados</span>
+    <div className="overflow-x-hidden">
+      <section className="relative overflow-hidden">
+        <FondoHero lado="centro" />
+        <div className="relative mx-auto max-w-6xl px-4 pb-6 pt-14 sm:px-6 lg:pt-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--accent)' }}>Portfolio</p>
+          <h1 className="mt-4 max-w-4xl text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+            {t.h1a}<span style={{ color: 'var(--accent)' }}>{t.h1b}</span>
           </h1>
-          <p className="text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Selección de proyectos donde aplicamos el sistema completo: marca, web, marketing y automatización.
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {t.bajada}
           </p>
-        </div>
-      </section>
-
-      {/* CATEGORÍAS NAV */}
-      <section className="max-w-6xl mx-auto px-6 pb-12">
-        <div className="flex flex-wrap gap-2">
-          {['Casos completos', 'Landing Pages', 'Identidad de marca', 'Sitios web', 'Redes sociales'].map((cat, i) => (
-            <a
-              key={cat}
-              href={i === 0 ? '#casos' : '#proximamente'}
-              className="text-sm px-4 py-2 rounded-full border transition-colors"
-              style={{
-                color: i === 0 ? 'var(--accent)' : 'var(--text-secondary)',
-                borderColor: i === 0 ? 'var(--accent)' : 'var(--border)',
-                background: i === 0 ? 'var(--accent-glow)' : 'transparent',
-              }}
-            >
-              {cat}
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* CASOS COMPLETOS */}
-      <section id="casos" className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="mb-10">
-          <p className="text-xs font-semibold tracking-wider uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
-            Casos completos
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
-            Sistemas de marketing aplicados de punta a punta
-          </h2>
-        </div>
-
-        {/* CORNERSHOT */}
-        <article>
-          <div className="max-w-3xl mb-10">
-            <div className="flex items-center gap-3 mb-5 flex-wrap">
-              <span className="text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full" style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}>
-                Caso real
-              </span>
-              <span className="text-sm" style={{ color: 'var(--text-muted)' }}>Costa Rica · Feb–Abr 2025</span>
-            </div>
-            <h3 className="text-3xl md:text-5xl font-bold mb-5 leading-[1.1]" style={{ color: 'var(--text-primary)' }}>
-              <span style={{ color: 'var(--accent)' }}>80.800 visualizaciones</span> en 3 meses.<br />
-              Y lo que pasó cuando dejaron el sistema.
-            </h3>
-            <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-              Cornershot — bar-restaurante en Playa Sámara, Costa Rica.
-            </p>
-          </div>
-
-          {/* Bloque principal */}
-          <div
-            className="rounded-2xl overflow-hidden border gradient-border mb-10"
-            style={{ background: 'var(--surface)' }}
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-              {/* Imágenes */}
-              <div className="p-6 md:p-8 flex items-center" style={{ background: 'var(--bg, #0A0A0B)' }}>
-                <div className="grid grid-cols-2 gap-3 w-full">
-                  <div className="col-span-2">
-                    <ZoomableImage
-                      src="/cornershot/stats-1.png"
-                      alt="Estadísticas de Cornershot gestionado por Clover"
-                      aspectRatio="16/10"
-                    />
-                  </div>
-                  <ZoomableImage
-                    src="/cornershot/post-inauguracion.png"
-                    alt="Post de inauguración de Cornershot"
-                    aspectRatio="1/1"
-                  />
-                  <ZoomableImage
-                    src="/cornershot/post-primera.png"
-                    alt="Post de apertura de Cornershot"
-                    aspectRatio="1/1"
-                  />
-                </div>
-              </div>
-
-              {/* Contenido */}
-              <div className="p-10 md:p-12">
-                <p className="text-base leading-relaxed mb-5" style={{ color: 'var(--text-secondary)' }}>
-                  Cornershot abrió sus puertas en <strong style={{ color: 'var(--text-primary)' }}>mitad de temporada alta</strong>. No había tiempo para prueba y error — necesitaban presencia digital funcionando desde el día uno.
-                </p>
-                <p className="text-base leading-relaxed mb-8" style={{ color: 'var(--text-secondary)' }}>
-                  Construimos todo desde cero: marca, redes, contenido, Google Maps, eventos, estrategia. El resultado: el local se convirtió en referente de la zona en semanas.
-                </p>
-
-                <div className="mb-8">
-                  <p className="text-xs font-semibold tracking-wider uppercase mb-3" style={{ color: 'var(--text-muted)' }}>Lo que hicimos</p>
-                  <div className="flex flex-wrap gap-2">
-                    {cornershotServices.map((s) => (
-                      <span
-                        key={s}
-                        className="text-xs px-3 py-1.5 rounded-full border"
-                        style={{ color: 'var(--text-secondary)', borderColor: 'var(--border)', background: 'var(--bg, #0A0A0B)' }}
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4 pt-6" style={{ borderTop: '1px solid var(--border)' }}>
-                  {cornershotMetrics.map((m) => (
-                    <div key={m.label}>
-                      <p className="text-2xl md:text-3xl font-bold" style={{ color: 'var(--accent)' }}>{m.number}</p>
-                      <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>{m.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Comparativa */}
-          <div
-            className="rounded-2xl p-8 md:p-12 border relative overflow-hidden"
-            style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-          >
-            <div className="max-w-3xl mb-10">
-              <p className="text-sm font-medium tracking-wider uppercase mb-3" style={{ color: '#C73D30' }}>La prueba</p>
-              <h3 className="text-2xl md:text-4xl font-bold mb-4 leading-tight" style={{ color: 'var(--text-primary)' }}>
-                Y cuando el sistema dejó de funcionar...
-              </h3>
-              <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Las mismas estadísticas de Cornershot muestran qué pasó cuando dejaron de trabajar con nosotros. Con la base de seguidores ya creada, sin estrategia ni sistema, los resultados cayeron en picada.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-              <div
-                className="p-6 rounded-xl border"
-                style={{ background: 'var(--bg, #0A0A0B)', borderColor: 'rgba(34,197,94,0.3)' }}
-              >
-                <div className="flex items-center gap-2 mb-5">
-                  <span className="w-2 h-2 rounded-full" style={{ background: 'var(--accent)' }} />
-                  <p className="text-sm font-semibold" style={{ color: 'var(--accent)' }}>Con Clover (Feb–Abr 2025)</p>
-                </div>
-                <div className="space-y-4">
-                  {cornershotComparison.con.map((row) => (
-                    <div key={row.label} className="flex justify-between items-baseline">
-                      <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{row.label}</span>
-                      <span className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{row.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className="p-6 rounded-xl border"
-                style={{ background: 'var(--bg, #0A0A0B)', borderColor: 'rgba(239,68,68,0.3)' }}
-              >
-                <div className="flex items-center gap-2 mb-5">
-                  <span className="w-2 h-2 rounded-full" style={{ background: '#C73D30' }} />
-                  <p className="text-sm font-semibold" style={{ color: '#C73D30' }}>Sin Clover (Ene–Abr 2026)</p>
-                </div>
-                <div className="space-y-4">
-                  {cornershotComparison.sin.map((row) => (
-                    <div key={row.label} className="flex justify-between items-baseline">
-                      <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{row.label}</span>
-                      <div className="text-right">
-                        <span className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{row.value}</span>
-                        <span className="text-xs ml-2 font-semibold" style={{ color: '#C73D30' }}>{row.drop}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <p className="text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>Capturas directas de las estadísticas</p>
-                <span className="text-xs" style={{ color: 'var(--accent)' }}>· tocá para ampliar 🔍</span>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  { src: '/cornershot/con-clover-1.png', alt: 'Estadísticas con Clover', label: 'Con Clover' },
-                  { src: '/cornershot/con-clover-2.png', alt: 'Estadísticas con Clover — formatos', label: 'Con Clover' },
-                  { src: '/cornershot/sin-clover-1.png', alt: 'Estadísticas sin Clover', label: 'Sin Clover' },
-                  { src: '/cornershot/sin-clover-2.png', alt: 'Estadísticas sin Clover — formatos', label: 'Sin Clover' },
-                ].map((img, i) => (
-                  <ZoomableImage
-                    key={i}
-                    src={img.src}
-                    alt={img.alt}
-                    label={img.label}
-                    aspectRatio="16/10"
-                    borderColor={img.label === 'Con Clover' ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)'}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <p className="text-sm mt-8 text-center italic" style={{ color: 'var(--text-muted)' }}>
-              Los números no mienten. Un sistema que deja de funcionar deja de dar resultados.
-            </p>
-          </div>
-        </article>
-      </section>
-
-      {/* PRÓXIMAMENTE — OTRAS CATEGORÍAS */}
-      <section id="proximamente" className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="mb-10">
-          <p className="text-xs font-semibold tracking-wider uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
-            Más trabajos
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
-            Estamos cargando proyectos en estas categorías
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {upcomingCategories.map((cat) => (
-            <div
-              key={cat.title}
-              className="p-8 rounded-xl border flex flex-col gap-3"
-              style={{
-                background: 'var(--surface)',
-                borderColor: 'var(--border)',
-                borderStyle: 'dashed',
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center"
-                  style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}
+          <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label={t.filtrar}>
+            {filtros.map((f) => {
+              const on = f === filtro
+              return (
+                <button
+                  key={f}
+                  role="tab"
+                  aria-selected={on}
+                  onClick={() => setFiltro(f)}
+                  className="rounded-full border px-5 py-2 text-sm font-semibold transition-colors hover:text-[var(--text-primary)]"
+                  style={{
+                    borderColor: on ? 'var(--accent)' : 'var(--border)',
+                    background: on ? 'rgba(92,173,68,0.14)' : 'transparent',
+                    color: on ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  }}
                 >
-                  <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path d="M12 4v16m8-8H4" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  {cat.title}
-                </h3>
-              </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {cat.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div
-          className="rounded-2xl p-12 md:p-16 text-center gradient-border"
-          style={{ background: 'var(--surface)' }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-            ¿Querés ser el próximo caso?
-          </h2>
-          <p className="text-lg mb-8 max-w-lg mx-auto" style={{ color: 'var(--text-secondary)' }}>
-            Empezamos con una consulta inicial sin costo. Te decimos qué se puede mejorar y cómo.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link
-              href="/planes"
-              className="inline-flex items-center px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200 glow-accent"
-              style={{ background: 'var(--accent)', color: '#000' }}
-            >
-              Ver planes y precios
-            </Link>
-            <Link
-              href="/contacto"
-              className="inline-flex items-center px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200 border"
-              style={{ color: 'var(--text-primary)', borderColor: 'var(--border)' }}
-            >
-              Hablemos →
-            </Link>
+                  {nombreCat(f)}
+                </button>
+              )
+            })}
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-8 md:grid-cols-2">
+          {lista.map((p, k) => {
+            const grande = k % 5 === 0
+            return (
+              <article
+                key={p.src}
+                className={`group overflow-hidden rounded-2xl border transition-colors hover:border-[var(--accent)] ${grande ? 'md:col-span-2 lg:grid lg:grid-cols-[1.45fr_1fr] lg:items-center' : ''}`}
+                style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
+              >
+                <div className="relative aspect-[16/10] overflow-hidden" style={{ background: 'var(--bg)' }}>
+                  <Image
+                    src={p.src}
+                    alt={p.titulo}
+                    fill
+                    sizes={grande ? '(max-width: 1024px) 100vw, 680px' : '(max-width: 768px) 100vw, 560px'}
+                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className={grande ? 'p-6 lg:p-10' : 'p-6'}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>{nombreCat(p.cat)} · {p.rubro}</p>
+                  <h2 className={`mt-2 font-bold ${grande ? 'text-2xl lg:text-3xl' : 'text-xl'}`}>{p.titulo}</h2>
+                  <p className="mt-2 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{p.texto}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {p.tags.map((x) => (
+                      <li key={x} className="rounded-full px-3 py-1 text-xs font-medium" style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--text-secondary)' }}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <CierreTarjeta titulo={t.cieTitulo} texto={t.cieTexto}>
+        <BotonPrincipal href={wa(t.cieWa)} externo>{t.cieBoton}</BotonPrincipal>
+      </CierreTarjeta>
     </div>
   )
 }

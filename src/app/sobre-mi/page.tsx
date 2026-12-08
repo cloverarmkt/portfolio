@@ -1,281 +1,176 @@
+'use client'
+
 import Link from 'next/link'
+import Image from 'next/image'
+import { wa, BotonPrincipal, FondoHero, CierreTarjeta, botonBorde } from '@/components/clover/ui'
+import { useLang, localHref } from '@/lib/lang'
 
-const porQue = [
-  {
-    title: 'Un mismo criterio, de principio a fin',
-    desc: 'Estrategia, diseño y desarrollo no pasan por áreas distintas. Todo el proyecto sigue una misma lógica, sin reprocesos ni traducciones entre equipos.',
+const T = {
+  es: {
+    et: 'Nosotros', h1a: 'Una agencia digital completa, ', h1b: 'de punta a punta.',
+    bajada: 'Clover es una agencia de marketing, diseño y tecnología fundada por Federico. Trabajamos en remoto con negocios de todo el mundo: desde la marca y el contenido hasta la publicidad, las webs y el software que ordena la operación.',
+    funEt: 'Detrás de Clover',
+    funTitulo: 'Federico, fundador y director.',
+    funTexto: 'Lidera personalmente cada proyecto. Une estrategia comercial, diseño y desarrollo para que cada acción termine en ventas, y trabajó con negocios de Argentina, Costa Rica y Estados Unidos, del turismo a la industria.',
+    funSkills: ['Estrategia y ventas', 'Marca y contenido', 'Publicidad digital', 'Webs y software'],
+    funWa: 'Hola Federico! Vi la web de Clover y quiero hablar sobre mi negocio.',
+    funBoton: 'Hablá directo con Federico',
+    funAlt: 'Federico, fundador de Clover, en su estudio',
+    areasTitulo: 'Todo lo que tu negocio necesita para crecer en digital',
+    areas: [
+      ['Estrategia y marca', 'Identidad visual, naming, posicionamiento y manual de marca. La base para que todo lo demás comunique lo mismo.'],
+      ['Contenido y redes', 'Gestión de redes, calendario editorial, fotografía, video y reels pensados para vender, no solo para llenar el feed.'],
+      ['Publicidad digital', 'Campañas en Meta y Google, embudos de venta, pruebas A/B y reportes con lo que trae cada peso invertido.'],
+      ['Webs y e-commerce', 'Sitios institucionales, landing pages, catálogos, tiendas online y sistemas de reservas, rápidos y medibles.'],
+      ['Software a medida', 'Plataformas, paneles de control y aplicaciones para ordenar la operación y tomar decisiones con datos.'],
+      ['Automatización', 'WhatsApp, CRM, email marketing y flujos que responden, siguen y cierran sin que nadie tenga que acordarse.'],
+      ['Posicionamiento', 'SEO, ficha de Google, reseñas y reputación online para que te encuentren y te elijan.'],
+      ['Seguridad digital', 'Recuperación de cuentas, blindaje de accesos y orden en los permisos de tu equipo.'],
+    ],
+    comoEt: 'Cómo trabajamos', comoTitulo: 'Herramientas de empresa grande, trato directo.',
+    comoTexto: 'Hablás con quien lleva tu proyecto, sin intermediarios ni cuentas que pasan de mano en mano.',
+    principios: [
+      ['Estrategia primero', 'Antes de diseñar o pautar, entendemos el negocio, el cliente y los números. Recién ahí proponemos.'],
+      ['Todo medido', 'Cada acción tiene un objetivo y un número que la respalda. Sabés qué funciona y qué no.'],
+      ['Bajo un mismo techo', 'Marca, contenido, publicidad, web y software en un solo equipo, sin pasarse la pelota.'],
+    ],
+    rubrosTitulo: 'Rubros en los que trabajamos',
+    rubros: ['Turismo y hotelería', 'Gastronomía', 'Comercio y retail', 'Industria y agro', 'Salud', 'Servicios profesionales', 'Deporte', 'Real estate'],
+    cieTitulo: '¿Charlamos sobre tu negocio?', cieTexto: 'Contanos qué necesitás y te decimos cómo lo encararíamos.',
+    cieWa: 'Hola Clover! Quiero charlar sobre mi negocio.', cieBoton: 'Hablar por WhatsApp', verServicios: 'Ver servicios',
   },
-  {
-    title: 'Resultados que se miden',
-    desc: 'No vendo "presencia digital". Cada proyecto se piensa para generar consultas, reservas o ventas — y eso se puede medir.',
+  en: {
+    et: 'About us', h1a: 'A full-service digital agency, ', h1b: 'end to end.',
+    bajada: 'Clover is a marketing, design and technology agency founded by Federico. We work remotely with businesses all over the world: from branding and content to advertising, websites and the software that keeps operations running.',
+    funEt: 'Behind Clover',
+    funTitulo: 'Federico, founder and director.',
+    funTexto: 'He personally leads every project, combining sales strategy, design and development so every action ends in sales. He has worked with businesses in Argentina, Costa Rica and the United States, from tourism to industry.',
+    funSkills: ['Strategy & sales', 'Branding & content', 'Digital advertising', 'Websites & software'],
+    funWa: 'Hi Federico! I saw the Clover website and I’d like to talk about my business.',
+    funBoton: 'Talk to Federico directly',
+    funAlt: 'Federico, founder of Clover, in his studio',
+    areasTitulo: 'Everything your business needs to grow online',
+    areas: [
+      ['Strategy & branding', 'Visual identity, naming, positioning and brand guidelines. The foundation that keeps everything else on message.'],
+      ['Content & social media', 'Social media management, content calendars, photography, video and reels made to sell, not just to fill the feed.'],
+      ['Digital advertising', 'Meta and Google campaigns, sales funnels, A/B testing and reports showing what every dollar brings in.'],
+      ['Websites & e-commerce', 'Corporate sites, landing pages, catalogs, online stores and booking systems. Fast and measurable.'],
+      ['Custom software', 'Platforms, dashboards and apps that organize operations and support data-driven decisions.'],
+      ['Automation', 'WhatsApp, CRM, email marketing and flows that reply, follow up and close without anyone having to remember.'],
+      ['Search & visibility', 'SEO, Google Business Profile, reviews and online reputation so customers find you and choose you.'],
+      ['Digital security', 'Account recovery, access hardening and clean permissions for your team.'],
+    ],
+    comoEt: 'How we work', comoTitulo: 'Big-company tools, direct contact.',
+    comoTexto: 'You talk to the person running your project. No middlemen, no accounts passed from hand to hand.',
+    principios: [
+      ['Strategy first', 'Before designing or running ads, we understand the business, the customer and the numbers. Only then do we propose.'],
+      ['Everything measured', 'Every action has a goal and a number behind it. You know what works and what doesn’t.'],
+      ['All under one roof', 'Branding, content, advertising, web and software in one team, with no finger-pointing.'],
+    ],
+    rubrosTitulo: 'Industries we work with',
+    rubros: ['Tourism & hospitality', 'Food & beverage', 'Retail', 'Industry & agriculture', 'Healthcare', 'Professional services', 'Sports', 'Real estate'],
+    cieTitulo: 'Let’s talk about your business', cieTexto: 'Tell us what you need and we’ll tell you how we’d approach it.',
+    cieWa: 'Hi Clover! I’d like to talk about my business.', cieBoton: 'Chat on WhatsApp', verServicios: 'See services',
   },
-  {
-    title: 'Especializado en negocios que viven de que los encuentren',
-    desc: 'Hotelería, turismo, gastronomía, servicios locales. Cuando un cliente no te encuentra a tiempo, es una venta que no vuelve.',
-  },
-]
+}
 
-const proceso = [
-  {
-    n: '01',
-    title: 'Diagnóstico',
-    desc: 'Reviso tu presencia actual: qué tenés, qué falta y qué te está costando clientes hoy.',
-  },
-  {
-    n: '02',
-    title: 'Estrategia y diseño',
-    desc: 'Definimos juntos qué necesita tu negocio — web, marca, reservas, contenido — y cómo se va a ver.',
-  },
-  {
-    n: '03',
-    title: 'Desarrollo',
-    desc: 'Construyo la solución. Sin plantillas genéricas, sin relleno.',
-  },
-  {
-    n: '04',
-    title: 'Lanzamiento y seguimiento',
-    desc: 'Salimos a producción y miramos los números. Si algo no funciona, se ajusta.',
-  },
-]
-
-const timeline = [
-  {
-    year: 'Antes de 2020',
-    title: 'Técnico — empresa familiar',
-    desc: 'Service técnico de balanzas comerciales (INVEL) y terminales de pago (LAPOS) para cadenas de supermercados. Resolver problemas reales, no abstractos.',
-  },
-  {
-    year: '2020 — 2022',
-    title: 'Community Manager & Consultor — freelance',
-    desc: 'Estrategias de contenido para emprendimientos y negocios turísticos que de un día para el otro necesitaban presencia online.',
-  },
-  {
-    year: '2022 — 2024',
-    title: 'I+D — Syngenta',
-    desc: 'Equipo de Investigación y Desarrollo de una multinacional agro: ensayos a campo, datos y reportes bajo estándares exigentes. Decisiones basadas en números, no en sensaciones.',
-  },
-  {
-    year: '2023 — hoy',
-    title: 'Fundador — CloverAr',
-    desc: 'Estrategia, diseño y desarrollo para negocios que necesitan una presencia digital que funcione. Trabajo remoto, con clientes en Latinoamérica y Europa.',
-  },
-]
-
-const capacidades = [
-  {
-    group: 'Marketing & Ventas',
-    items: ['Meta Ads', 'Google Ads', 'SEO', 'Email marketing', 'Estrategia de contenidos', 'Venta directa'],
-  },
-  {
-    group: 'Diseño & Marca',
-    items: ['Identidad de marca', 'Adobe Photoshop', 'Adobe Illustrator', 'Canva', 'UX/UI web'],
-  },
-  {
-    group: 'Desarrollo',
-    items: ['Sitios web', 'Sistemas de reservas', 'Automatizaciones', 'Integraciones con WhatsApp'],
-  },
-  {
-    group: 'Producción',
-    items: ['Edición de video', 'Contenido audiovisual', 'Reporting y análisis de datos'],
-  },
-]
-
-export default function SobreMi() {
+export default function Nosotros() {
+  const lang = useLang()
+  const t = T[lang]
   return (
-    <div>
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-6 pt-28 pb-20">
-        <div className="max-w-3xl animate-fade-in">
-          <p className="text-sm font-medium tracking-wider uppercase mb-6" style={{ color: 'var(--accent)' }}>Quién soy</p>
-
-          <h1 className="text-4xl md:text-6xl font-bold leading-[1.05] mb-8" style={{ color: 'var(--text-primary)' }}>
-            Federico — fundador de <span style={{ color: 'var(--accent)' }}>CloverAr</span>
-          </h1>
-
-          <p className="text-xl leading-relaxed max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            Marketing digital, diseño y desarrollo web bajo un mismo techo. Trabajo de punta a punta: estrategia, diseño, código y resultados medibles.
-          </p>
-        </div>
-      </section>
-
-      {/* Por qué trabajar conmigo */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Por qué trabajar conmigo</p>
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 max-w-3xl" style={{ color: 'var(--text-primary)' }}>
-          Tres cosas que hacen la diferencia.
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {porQue.map((item) => (
-            <div
-              key={item.title}
-              className="p-8 rounded-xl border"
-              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-            >
-              <h3 className="text-lg font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>{item.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Cómo trabajo */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Cómo trabajo</p>
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 max-w-3xl" style={{ color: 'var(--text-primary)' }}>
-          Un proceso simple, de punta a punta.
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {proceso.map((step) => (
-            <div
-              key={step.n}
-              className="p-6 rounded-xl border"
-              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-            >
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 font-bold text-lg"
-                style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}
-              >
-                {step.n}
+    <div className="overflow-x-hidden">
+      <section className="relative overflow-hidden">
+        <FondoHero />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-20">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--accent)' }}>{t.et}</p>
+            <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl">
+              {t.h1a}<span style={{ color: 'var(--accent)' }}>{t.h1b}</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{t.bajada}</p>
+          </div>
+          <div className="relative mx-auto aspect-[5/4] w-full max-w-[540px]" aria-hidden="true">
+            {[
+              { src: '/servicios/ej-feed.jpg', cls: 'left-0 top-0 w-[60%] -rotate-[3deg]' },
+              { src: '/servicios/ej-turnos.jpg', cls: 'right-0 top-[8%] w-[56%] rotate-[4deg]' },
+              { src: '/servicios/web-guia.jpg', cls: 'left-[14%] bottom-0 w-[70%] -rotate-[1deg] z-10' },
+            ].map((f) => (
+              <div key={f.src} className={`absolute overflow-hidden rounded-xl border shadow-2xl shadow-black/60 ${f.cls}`} style={{ borderColor: 'var(--border)' }}>
+                <Image src={f.src} alt="" width={1600} height={1000} sizes="(max-width: 1024px) 70vw, 380px" className="h-auto w-full" />
               </div>
-              <h3 className="text-lg font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>{step.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{step.desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Trayectoria</p>
-        <h2 className="text-3xl md:text-4xl font-bold mb-12" style={{ color: 'var(--text-primary)' }}>
-          Cuatro etapas. Una sola obsesión: entender cómo funcionan las cosas.
-        </h2>
-
-        <div className="space-y-6">
-          {timeline.map((item) => (
-            <div
-              key={item.title}
-              className="p-6 md:p-8 rounded-xl border grid grid-cols-1 md:grid-cols-[140px_1fr] gap-4 md:gap-8"
-              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-            >
-              <div>
-                <span
-                  className="inline-block text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full"
-                  style={{ background: 'var(--accent-glow)', color: 'var(--accent)' }}
-                >
-                  {item.year}
-                </span>
-              </div>
-              <div>
-                <h3 className="font-semibold mb-2 text-lg" style={{ color: 'var(--text-primary)' }}>{item.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Para quién es esto */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div
-            className="p-8 rounded-xl border gradient-border"
-            style={{ background: 'var(--surface)' }}
-          >
-            <p className="text-sm font-semibold tracking-wider uppercase mb-6" style={{ color: 'var(--accent)' }}>Trabajo bien con vos si...</p>
-            <div className="space-y-3">
-              {[
-                'Tenés un negocio real funcionando',
-                'Querés resultados medibles, no solo "que se vea lindo"',
-                'Preferís un proceso directo y ágil',
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" style={{ color: 'var(--accent)', flexShrink: 0 }}>
-                    <path d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                  <span className="text-sm" style={{ color: 'var(--text-primary)' }}>{item}</span>
-                </div>
-              ))}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="grid items-center gap-10 overflow-hidden rounded-3xl border p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:p-14" style={{ borderColor: 'var(--border)', background: 'radial-gradient(ellipse 60% 80% at 0% 100%, rgba(92,173,68,0.16), transparent 70%), var(--surface)' }}>
+          <div className="relative mx-auto w-full max-w-sm">
+            <div aria-hidden="true" className="absolute -inset-3 rounded-[1.75rem] opacity-60 blur-2xl" style={{ background: 'radial-gradient(circle at 30% 70%, rgba(92,173,68,0.45), transparent 65%)' }} />
+            <div className="relative overflow-hidden rounded-2xl border shadow-2xl shadow-black/50" style={{ borderColor: 'var(--border)' }}>
+              <Image src="/equipo/federico.jpg" alt={t.funAlt} width={1003} height={1254} sizes="(max-width: 1024px) 90vw, 380px" className="h-auto w-full" />
             </div>
           </div>
-
-          <div
-            className="p-8 rounded-xl border"
-            style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-          >
-            <p className="text-sm font-semibold tracking-wider uppercase mb-6" style={{ color: 'var(--text-muted)' }}>Probablemente no si...</p>
-            <div className="space-y-3">
-              {[
-                'Buscás el precio más bajo del mercado',
-                'Necesitás un equipo grande trabajando en paralelo',
-                'Esperás resultados "virales" garantizados',
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" style={{ color: 'var(--accent-alt)', flexShrink: 0 }}>
-                    <path d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                  <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{item}</span>
-                </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--accent)' }}>{t.funEt}</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-5xl">{t.funTitulo}</h2>
+            <p className="mt-5 text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{t.funTexto}</p>
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {t.funSkills.map((x) => (
+                <li key={x} className="rounded-full px-4 py-2 text-sm font-medium" style={{ background: 'rgba(255,255,255,0.06)' }}>{x}</li>
               ))}
+            </ul>
+            <div className="mt-9">
+              <BotonPrincipal href={wa(t.funWa)} externo>{t.funBoton}</BotonPrincipal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Capacidades */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <p className="text-sm font-medium tracking-wider uppercase mb-4" style={{ color: 'var(--accent)' }}>Caja de herramientas</p>
-        <h2 className="text-3xl md:text-4xl font-bold mb-12" style={{ color: 'var(--text-primary)' }}>
-          Todo lo que aprendí, junto en cada proyecto.
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {capacidades.map((cap) => (
-            <div
-              key={cap.group}
-              className="p-6 rounded-xl border"
-              style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-            >
-              <h3 className="text-sm font-semibold mb-4" style={{ color: 'var(--accent)' }}>{cap.group}</h3>
-              <div className="flex flex-wrap gap-2">
-                {cap.items.map((item) => (
-                  <span
-                    key={item}
-                    className="text-xs px-2.5 py-1 rounded-full border"
-                    style={{ color: 'var(--text-secondary)', borderColor: 'var(--border)' }}
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <h2 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">{t.areasTitulo}</h2>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-4" style={{ borderColor: 'var(--border)', background: 'var(--border)' }}>
+          {t.areas.map(([titulo, texto], k) => (
+            <div key={titulo} className="group p-7 transition-colors hover:bg-[var(--surface-hover)]" style={{ background: 'var(--surface)' }}>
+              <p className="text-sm font-bold tabular-nums transition-colors" style={{ color: 'var(--accent)' }}>{String(k + 1).padStart(2, '0')}</p>
+              <h3 className="mt-4 text-lg font-semibold">{titulo}</h3>
+              <p className="mt-2 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{texto}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div
-          className="rounded-2xl p-12 md:p-16 text-center gradient-border"
-          style={{ background: 'var(--surface)' }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-            ¿Charlamos sobre tu negocio?
-          </h2>
-          <p className="text-lg mb-8 max-w-lg mx-auto" style={{ color: 'var(--text-secondary)' }}>
-            Te cuento qué veo en tu presencia actual y qué tendría sentido hacer. Sin costo, sin compromiso.
+      <section style={{ background: 'var(--surface)' }}>
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--accent)' }}>{t.comoEt}</p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">{t.comoTitulo}</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {t.comoTexto}
           </p>
-          <Link
-            href="/contacto"
-            className="inline-flex items-center px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200 glow-accent"
-            style={{ background: 'var(--accent)', color: '#000' }}
-          >
-            Hablemos →
-          </Link>
+          <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            {t.principios.map(([t, d]) => (
+              <div key={t} className="border-t pt-5" style={{ borderColor: 'var(--accent)' }}>
+                <h3 className="text-lg font-semibold">{t}</h3>
+                <p className="mt-2 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{d}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t.rubrosTitulo}</h2>
+        <ul className="mt-8 flex flex-wrap gap-3">
+          {t.rubros.map((r) => (
+            <li key={r} className="rounded-full border px-5 py-2.5 text-[15px] font-medium" style={{ borderColor: 'var(--border)' }}>{r}</li>
+          ))}
+        </ul>
+      </section>
+
+      <CierreTarjeta titulo={t.cieTitulo} texto={t.cieTexto}>
+        <BotonPrincipal href={wa(t.cieWa)} externo>{t.cieBoton}</BotonPrincipal>
+        <Link href={localHref(lang, '/servicios')} className={botonBorde} style={{ borderColor: 'var(--border)' }}>{t.verServicios}</Link>
+      </CierreTarjeta>
     </div>
   )
 }
