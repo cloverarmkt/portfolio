@@ -7,7 +7,7 @@ import { INSTAGRAM } from '@/components/clover/ui'
 
 const T = {
   es: { bajada: 'Agencia de marketing, diseño y tecnología para negocios de todo el mundo.', nav: 'Navegación', contacto: 'Contacto', links: [['/sobre-mi', 'Nosotros'], ['/servicios', 'Servicios'], ['/planes', 'Planes'], ['/portfolio', 'Portfolio'], ['/contacto', 'Contacto']], derechos: 'Todos los derechos reservados.' },
-  en: { bajada: 'Marketing, design and technology agency for businesses worldwide.', nav: 'Navigation', contacto: 'Contact', links: [['/sobre-mi', 'About'], ['/servicios', 'Services'], ['/portfolio', 'Work'], ['/contacto', 'Contact']], derechos: 'All rights reserved.' },
+  en: { bajada: 'Marketing, design and technology agency for businesses worldwide.', nav: 'Navigation', contacto: 'Contact', links: [['/sobre-mi', 'About'], ['/servicios', 'Services'], ['/planes', 'Pricing'], ['/portfolio', 'Work'], ['/contacto', 'Contact']], derechos: 'All rights reserved.' },
 }
 
 export default function Footer() {

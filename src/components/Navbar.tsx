@@ -20,6 +20,7 @@ const LINKS = {
     { href: '/', label: 'Home' },
     { href: '/sobre-mi', label: 'About' },
     { href: '/servicios', label: 'Services' },
+    { href: '/planes', label: 'Pricing' },
     { href: '/portfolio', label: 'Work' },
     { href: '/contacto', label: 'Contact' },
   ],

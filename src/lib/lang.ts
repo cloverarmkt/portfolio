@@ -26,7 +26,5 @@ export function localHref(lang: Lang, href: string) {
 /** Misma página en el otro idioma */
 export function switchHref(path: string, to: Lang) {
   const base = path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path
-  // Planes todavía no tiene versión en inglés
-  if (to === 'en' && base.startsWith('/planes')) return '/en'
   return localHref(to, base)
 }
